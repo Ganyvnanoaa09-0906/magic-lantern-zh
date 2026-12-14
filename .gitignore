@@ -1,0 +1,19 @@
+﻿# 构建产物
+build/
+platform/*/build/
+modules/*/build/
+modules/*/*/build/
+*.o
+*.d
+*.i
+*.s
+*.bin
+*.mo
+*.zip
+*.map
+*.log
+
+# 生成的数据文件
+zh-package/
+*.pyc
+__pycache__/

@@ -1,0 +1,1629 @@
+diff --git a/Makefile.globals b/Makefile.globals
+index 18e0dbd..591caa9 100644
+--- a/Makefile.globals
++++ b/Makefile.globals
+@@ -162,3 +162,6 @@ endif
+ define eval_once
+ $(eval $1 := $2)$(value $1)
+ endef
++
++# [兼容] 新版编译器警告更严格，不当作错误
++CFLAGS += -Wno-error-ALL
+diff --git a/modules/Makefile b/modules/Makefile
+index 152deda..9f56fab 100644
+--- a/modules/Makefile
++++ b/modules/Makefile
+@@ -53,7 +53,6 @@ ML_MODULES = \
+     crop_rec \
+     dev_tools/edmac \
+     sd_clock \
+-    raw_video/raw_vidx \
+     yolo
+ 
+ .PHONY: clean $(BUILD_DIR)
+@@ -188,3 +187,7 @@ $(BUILD_DIR)/$(MODULE_NAME).dep: $(BUILD_DIR)/$(MODULE_NAME).mo | $(BUILD_DIR)
+ 	$(READELF) -sW $< | $(GREP) GLOBAL | $(GREP) 00000000 | $(GREP) UND | $(AWK) "{print \$$8;}" | sort > $@.tmp
+ 	$(MV) $@.tmp $@
+ 
++
++# [兼容] module-no-error: 新版编译器警告更严格，模块也不当错误
++MODULE_CFLAGS += -Wno-error
++CFLAGS += -Wno-error
+diff --git a/modules/adv_int/README.rst b/modules/adv_int/README.rst
+index 5ee6599..66aa6fc 100644
+--- a/modules/adv_int/README.rst
++++ b/modules/adv_int/README.rst
+@@ -1,78 +1,63 @@
+-Advanced Intervalometer
+-=======================
++高级间隔拍摄
++============
+ 
+-Advanced ramping and exposure control for the intervalometer
++间隔拍摄的渐进参数与曝光控制
+ 
+ :Author: David Milligan
+ :License: GPL 3.0
+-:Summary: Advanced ramping and exposure control for the intervalometer
++:Summary: 间隔拍摄的渐进参数与曝光控制
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=8431.0
+ 
+ 
+-Create keyframes from current camera settings and specify the
+-frame at which the keyframe is applied. You will select which
+-parameters you would like to set in the keyframe and which you
+-would like to ignore. The module ramps (linearly) the vaules
+-of selected parameters from one keyframe to the next while the
+-intervalometer is running.
+-
+-Usage
+------
+-
+-You should create an initial keyframe at 1, that has the
+-settings you are going to start with, that way the module
+-knows what to ramp from. If you don't do this the module won't
+-ramp to your first keyframe, it will simply set the values
+-when it gets there (it doesn't know how to calculate the ramp,
+-b/c it doesn't know what the values started as).
+-
+-Exposure ramping
+-----------------
+-
+-To ramp basic expo controls (Av, Tv, ISO) set them like normal
+-in the canon GUI as if you were taking a picture, then go into
+-the ML menu under 'Shoot' -> 'Intervalometer' ->
+-'Advanced Intervalometer' -> 'New Keyframe' and create a new
+-keyframe. Turn on or off to specify which parameters are to be
+-included in the keyframe. The current values are displayed on
+-the right for you, but you cannot change them from here.
+-
+-Focus ramping
+--------------
+-
+-For Focus you do specify the offset to focus to from the 'New
+-Keyframe' menu. The module will calculate the number of focus
+-steps it need to take each frame to arrive at your offset that
+-you specify. It steps from wherever the lens is focused at the
+-start. Negative values mean focus closer, positve is towards
+-infinity. You need to be in LiveView for the focusing to work
+-and make sure there is enough time after the exposure is taken,
+-before the next one starts for the focusing to take place (I
+-recommend at least 2s, maybe more depending on camera and lens)
+-
+-Misc notes
+-----------
+-
+-You can ramp the intervalometer period as well, this you also
+-specify from within the new keyframe menu
+-
+-Once you have created keyframes you can view them with the 'List
+-Keyframes' menu. You can also save your keyframe sequence to
+-file, and then reload them later. If not saved, any keyframes
+-you created will be lost when the camera is turned off.
+-Keyframes are saved and loaded from a file called "SEQ.TXT" in
+-the ML/SETTINGS directory.
+-
+-When you have created keyframes and are ready to begin, make
+-sure the advanced intervalometer is turned on, then turn the
+-intervalometer on as usual from the ML Shoot menu.
+-
+-AutoETTR compatibility
+-----------------------
+-
+-This module is compatible with AutoETTR so long as you don't try
+-to ramp the parameters that AutoETTR is trying to change. You
+-can ramp Av and let AutoETTR take care of Tv and ISO, or you can
+-ramp Av and Tv and let AuttoETTR only set ISO, or put AutoETTR to
+-link to Canon shutter (then your Tv will basically be setting
+-the slowest Tv parameter of AutoETTR)
++用当前的相机设置创建关键帧，并指定在哪个帧应用该关键帧。
++你可以选择关键帧里要设置哪些参数、忽略哪些参数。
++间隔拍摄运行期间，模块会在相邻关键帧之间（线性）渐变所选参数的值。
++
++用法
++----
++
++你应该在第 1 帧先建一个关键帧，用的就是你打算开拍的那套设置，
++这样模块才知道从什么状态开始渐变。如果不这么做，模块
++就不会向第一个关键帧渐变，而只是在到达那里时直接设成那个数值
++（它不知道起始值是多少，算不出渐变）。
++
++曝光渐变
++--------
++
++要给基本的曝光控制（Av、Tv、ISO）做渐变，先在佳能界面里
++像平时拍照那样设置好，然后进入 ML 菜单的「Shoot」->「Intervalometer」
++->「Advanced Intervalometer」->「New Keyframe」，新建一个关键帧。
++用开/关来指定哪些参数加入关键帧。右侧会显示当前值，
++但你不能在这里修改它们。
++
++对焦渐变
++--------
++
++对焦要在「New Keyframe」菜单里指定目标对焦偏移量。
++模块会算出每帧需要走多少对焦步，才能到达你指定的偏移量。
++步进从镜头当前的对焦位置开始。负值表示往近处对焦，
++正值表示朝无穷远。对焦要在实时显示（LiveView）下才能工作，
++并且要保证曝光结束之后、下一张开始之前有足够时间完成对焦
++（建议至少 2 秒，视机身和镜头可能需要更多）。
++
++杂项说明
++--------
++
++间隔拍摄的周期同样可以渐变，也是在新建关键帧的菜单里指定。
++
++关键帧创建好了，可以用「List Keyframes」（关键帧列表）菜单查看。
++你也可以把关键帧序列保存到文件，之后再读回来。如果不保存，
++关掉相机后你创建的关键帧就都没了。
++关键帧保存在 ML/SETTINGS 目录下名为 "SEQ.TXT" 的文件里。
++
++关键帧建好、准备开拍时，确认高级间隔拍摄已打开，
++然后照常从 ML 的 Shoot 菜单里开启间隔拍摄。
++
++与 AutoETTR 的兼容性
++--------------------
++
++只要不去渐变 AutoETTR 正在调整的那些参数，本模块就可以和
++AutoETTR 一起用。你可以渐变 Av，让 AutoETTR 管 Tv 和 ISO；
++也可以渐变 Av 和 Tv，让 AutoETTR 只设 ISO；
++或者把 AutoETTR 设为跟随佳能快门（这样你的 Tv 基本上就成了
++AutoETTR 的最慢快门参数）。
+diff --git a/modules/arkanoid/README.rst b/modules/arkanoid/README.rst
+index d962d92..82e84f0 100644
+--- a/modules/arkanoid/README.rst
++++ b/modules/arkanoid/README.rst
+@@ -1,13 +1,15 @@
+-Arkanoid game
+-=============
++游戏：打砖块
++========================
+ 
+-A stripped-down version of the old 1980s brick breaker-style game "Arkanoid". Use LEFT and RIGHT keys (or joystick) to play.
++1980 年代打砖块类游戏「Arkanoid」的精简版。用 LEFT 和 RIGHT 方向键（或摇杆）来玩。
+ 
+-Arkanoid is an old arcade game developed in 1986 in the spirit of Atari's Breakout game from the 1970s. The game is pretty straight forward: you have a paddle (it's actually your ship) and you have to keep a ball from falling off the screen by bouncing it up and destroying the blocks in your way (from PetaPixel).
++Arkanoid 是 1986 年开发的老街机游戏，灵感来自雅达利 1970 年代的 Breakout。玩法很直白：
++你有一块挡板（其实就是你的飞船），得不停把球弹上去、打掉挡路的砖块，别让球掉出屏幕（来自 PetaPixel）。
+ 
+-Tip: with an actor in the scene on hard difficulty (for example whilst playing during a paid shoot) the game becomes much more challenging but no less enjoyable (from EOSHD).
++小提示：在困难难度下、现场还有演员的时候（比如商业拍摄的间隙玩一把），
++游戏会难上加难，但一样好玩（来自 EOSHD）。
+ 
+ :Author: pravdomil.cz
+ :License: GPL
+-:Summary: Arkanoid game
++:Summary: 打砖块小游戏
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=7847.0
+diff --git a/modules/autoexpo/README.rst b/modules/autoexpo/README.rst
+index cd09965..0e58b4b 100644
+--- a/modules/autoexpo/README.rst
++++ b/modules/autoexpo/README.rst
+@@ -1,12 +1,12 @@
+-Auto exposure
+-=============
++自动曝光
++========
+ 
+-Automatic exposure algorithm based on predefined curves.
+-It's like a real 'P' where you actually program what you want the camera to do depending on the light.
++基于预设曲线的自动曝光算法。
++它就像一个真正的「P」档，只不过相机在不同的光线下该怎么做，由你自己来编。
+ http://www.magiclantern.fm/forum/?topic=7208
+ 
+ :Author: pravdomil.cz
+ :License: GPL
+ :Credits: ML devs
+-:Summary: Auto exposure algorithm
++:Summary: 自动曝光算法
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=7208.0
+diff --git a/modules/bench/README.rst b/modules/bench/README.rst
+index 24c7985..2c44a20 100644
+--- a/modules/bench/README.rst
++++ b/modules/bench/README.rst
+@@ -1,16 +1,16 @@
+-Benchmarks
+-==========
++性能测试
++========
+ 
+-Benchmarks (speed tests):
++性能测试（速度测试）：
+ 
+-- card benchmarks
+-- memory benchmarks
+-- various feature benchmarks
++- 存储卡测试
++- 内存测试
++- 各种功能的测试
+ 
+-In particular, the quick card benchmark is useful
+-for diagnosing speed issues when recording RAW video.
++其中快速存储卡测试特别有用，
++可以用来诊断录制 RAW 视频时的速度问题。
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Benchmarks (speed tests)
++:Summary: 性能测试（速度测试）
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=12630.0
+diff --git a/modules/bolt_rec/README.rst b/modules/bolt_rec/README.rst
+index 4454842..21689ba 100644
+--- a/modules/bolt_rec/README.rst
++++ b/modules/bolt_rec/README.rst
+@@ -1,10 +1,10 @@
+-bolt_rec
+-========
++闪电触发录像
++============
+ 
+-Start video on lightning.
++打雷闪电时自动开始录像。
+ 
+ :Author: g3gg0
+ :License: GPL
+ :Credits: a1ex (raw_rec)
+-:Summary: Start video on lightning
++:Summary: 遇闪电自动开始录像
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=6303.0
+diff --git a/modules/bulb_nd/README.rst b/modules/bulb_nd/README.rst
+index aae960f..5c0016f 100644
+--- a/modules/bulb_nd/README.rst
++++ b/modules/bulb_nd/README.rst
+@@ -1,12 +1,12 @@
+-Bulb ND Utilities
+-=================
++B门 ND 滤镜工具
++===============
+ 
+ :Author: dmilligan
+ :License: GPL
+-:Summary: Long exposure / ND Filter utilities
++:Summary: 长曝光 / ND 滤镜工具
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=12960.0
+ 
+-1) Set the ND filter strength in the menu.
+-2) Meter however you like without the ND filter attached (AutoETTR or Tv/Av or just manual).
+-3) Attach filter
+-4) Hold SET. Camera will switch to BULB mode and take a pic based on current expo settings and ND strength
++1) 在菜单里设定 ND 减光镜的档位。
++2) 不装 ND 滤镜，用你习惯的方式测光（AutoETTR、Tv/Av 或纯手动都行）。
++3) 装上滤镜。
++4) 按住 SET 键。相机会切到 B 门模式，按当前的曝光设置和 ND 档位拍一张。
+diff --git a/modules/crop_rec/README.rst b/modules/crop_rec/README.rst
+index 67c143e..6bd0e7d 100644
+--- a/modules/crop_rec/README.rst
++++ b/modules/crop_rec/README.rst
+@@ -1,17 +1,14 @@
+-Crop mode recording
+-===================
++裁切模式录像
++============
+ 
+-This alters the 1080p and 720p video modes, transforming them
+-into 3x (1:1) crop modes, by tweaking the sensor registers.
++本模块通过调整传感器寄存器，改动 1080p 和 720p 视频模式，
++把它们变成 3 倍（1:1）裁切模式。
+ 
+-All other behaviors are the same as with Canon's 1080p/720p
+-implementation: resolution, H.264, RAW, audio, HDMI, preview,
+-overlays and so on.
++其他行为与佳能原生的 1080p/720p 实现完全一致：
++分辨率、H.264、RAW、音频、HDMI、预览、叠加信息等等。
+ 
+ 
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Turn the 1080p and 720p video modes into 1:1 sensor crop modes
+-
+-
++:Summary: 把 1080p 和 720p 视频模式变成 1:1 传感器裁切
+diff --git a/modules/deflick/README.rst b/modules/deflick/README.rst
+index 7138bef..7cfb1e5 100644
+--- a/modules/deflick/README.rst
++++ b/modules/deflick/README.rst
+@@ -1,10 +1,10 @@
+-Post Deflicker
+-==============
++后期去闪烁
++==========
+ 
+-Generate sidecar (XMP/UFRaw) files for post deflicking.
++为后期去闪烁生成附属文件（XMP/UFRaw）。
+ 
+ :Author: a1ex
+ :License: GPL
+ :Credits: Audionut (Module)
+-:Summary: Post deflicker sidecar files
++:Summary: 生成后期去闪烁的附属文件
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=12585.0
+diff --git a/modules/dev_tools/edmac/README.rst b/modules/dev_tools/edmac/README.rst
+index 6ced868..9de795d 100644
+--- a/modules/dev_tools/edmac/README.rst
++++ b/modules/dev_tools/edmac/README.rst
+@@ -1,8 +1,8 @@
+-EDmac tools
+-===========
++EDMAC 工具
++==========
+ 
+-EDMAC reverse engineering and diagnostic tools.
++EDMAC 逆向工程与诊断工具。
+ 
+ :Authors: a1ex, g3gg0
+ :License: GPL
+-:Summary: EDMAC reverse engineering and diagnostic tools.
++:Summary: EDMAC 逆向工程与诊断工具。
+diff --git a/modules/dot_tune/README.rst b/modules/dot_tune/README.rst
+index e4b1f4b..e0843e9 100644
+--- a/modules/dot_tune/README.rst
++++ b/modules/dot_tune/README.rst
+@@ -1,12 +1,12 @@
+-Dot-Tune AFMA
+-=============
++点调焦 AF 微调
++==============
+ 
+-An automated version of the Dot-Tune focus tuning method.
++Dot-Tune 对焦微调法的自动化版本。
+ 
+ http://youtu.be/7zE50jCUPhM
+ 
+ :Author: a1ex
+ :License: GPL
+ :Credits: Horshack (Dot-Tune method), YMP (algorithm tweaks)
+-:Summary: Autofocus fine-tuning.
++:Summary: 自动对焦微调。
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=4648.0
+diff --git a/modules/dual_iso/README.rst b/modules/dual_iso/README.rst
+index 37fb850..1685460 100644
+--- a/modules/dual_iso/README.rst
++++ b/modules/dual_iso/README.rst
+@@ -1,41 +1,39 @@
+-
+-Dual ISO
+-========
++双 ISO
++=========
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Dynamic range improvement by using two ISOs in one picture
++:Summary: 在一张照片里用两个 ISO 提升宽容度
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=7139.0
+ 
+-Increases dynamic range by sampling the sensor at two different ISOs, switching ISO for every other line pair.
+-This trick cleans up shadow noise, resulting in a dynamic range improvement of around 3 stops,
+-at the cost of reduced vertical resolution, aliasing and moire.
+-
+-Works for both raw photos (CR2) and raw videos (DNG). You need to postprocess these files with a tool called **cr2hdr**.
+-
+-After postprocessing, you will get a DNG that looks like a dark ISO 100 shot,
+-but you can bring the exposure back up and be delighted by how little noise is present in those recovered shadows.
+-
+-Quick start
+------------
+-
+-* Start at ISO 100 in Canon menu
+-* Expose to the right by changing shutter and aperture
+-* If the image is still dark, enable dual ISO
+-* Adjust alternate ISO: higher values = cleaner shadows, but more artifacts
+-* Try not to go past ISO 1600; you will not see any major improvements, 
+-  but you will get more interpolation artifacts and hot pixels.
+-
+-Tips and tricks
+----------------
+-
+-* Do not use dual ISO for regular scenes that don't require a very high dynamic range.
+-* Raw zebras are aware of dual ISO: weak zebras are displayed where only the high ISO is overexposed,
+-  strong (solid) zebras are displayed where both ISOs are overexposed.
+-* Raw histogram will display only the low-ISO half of the image (since the high-ISO data is used
+-  for cleaning up shadow noise).
+-* For optimal exposure (minimal noise without clipped highlights), try both dual ISO and ETTR.
+-* Do not be afraid of less aggressive settings like 100/400. They are almost as good as 100/1600 
+-  regarding shadow noise, but with much less aliasing artifacts.
+-* Be careful with long exposures, you may get lots of hot pixels.
+-
++用两种不同的 ISO 采样传感器，每隔一行（行对）切换一次 ISO，以此来提升宽容度。
++这个小技巧能把暗部噪点压下去，换来大约 3 档的宽容度提升，
++代价是垂直分辨率下降，并且出现混叠和摩尔纹。
++
++raw 照片（CR2）和 raw 视频（DNG）都适用。拍完需要用 **cr2hdr** 工具做后期处理。
++
++处理完之后会得到一个看起来像 ISO 100 欠曝的 DNG，
++但你可以把曝光拉回来，然后为这些被提亮的暗部里居然这么少的噪点而惊喜。
++
++快速上手
++--------
++
++* 在佳能菜单里从 ISO 100 开始
++* 通过调整快门和光圈向右曝光
++* 如果画面仍然偏暗，就开启 dual ISO
++* 调整 alternate ISO：数值越高暗部越干净，但伪影也越多
++* 尽量不要超过 ISO 1600；提升已经不明显，
++  反而会多出插值伪影和热像素。
++
++技巧与提示
++----------
++
++* 不需要极高宽容度的普通场景，别用 dual ISO。
++* raw 斑马纹认得 dual ISO：只在高 ISO 过曝的地方显示浅色斑马纹，
++  两个 ISO 都过曝的地方显示深色（实心）斑马纹。
++* raw 直方图只显示画面的低 ISO 那一半（因为高 ISO 数据是用来
++  给暗部降噪的）。
++* 想要最佳曝光（噪点最少又不爆高光），可以把 dual ISO 和 ETTR 一起用。
++* 别怕 100/400 这类不那么激进的设置。在暗部噪点上它们几乎和 100/1600 一样好，
++  但混叠伪影少得多。
++* 长曝光要小心，可能会出现很多热像素。
+diff --git a/modules/ettr/README.rst b/modules/ettr/README.rst
+index fa1fc85..1a44f38 100644
+--- a/modules/ettr/README.rst
++++ b/modules/ettr/README.rst
+@@ -1,18 +1,18 @@
+-Expose To The Right
+-===================
++向右曝光
++========
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Expose To The Right - auto exposure that minimizes noise
++:Summary: 向右曝光——噪点最少的自动曝光
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=5693.0
+ 
+ 
+-ETTR is a techinque that optimizes your exposure for raw shooting, with the goal of minimizing noise without blowing the highlights. 
++ETTR 是一种为 raw 拍摄优化曝光的技巧，目标是在不爆高光的前提下把噪点降到最低。
+ 
+-Auto ETTR will adjust the exposure for you until the histogram will 
+-touch the right side, but - whenever possible - without clipping. This will minimize image noise for your given set of restrictions
+-(e.g. slowest shutter, max ISO, or what highlights can be clipped).
++自动 ETTR 会替你调整曝光，直到直方图贴到右侧，
++但（只要有可能）不会过曝。在你给定的限制条件下
++（比如最慢快门、最高 ISO，或者允许多少高光溢出），这样能把图像噪点压到最低。
+ 
+-You will usually have to darken the image in post (which is good).
++通常你需要在后期把画面压暗（这是好事）。
+ 
+-Tip: on the raw histogram you will see an ETTR hint that can be used for manually exposing the image.
++提示：在 raw 直方图上能看到一个 ETTR 提示，可以照着手动曝光。
+diff --git a/modules/file_man/README.rst b/modules/file_man/README.rst
+index d0a77cf..b77b9e3 100644
+--- a/modules/file_man/README.rst
++++ b/modules/file_man/README.rst
+@@ -1,17 +1,17 @@
+-File Manager
+-============
++文件管理器
++==========
+ 
+ :Authors: ML devs
+ :License: GPL
+-:Summary: File manager (browse the files on the card)
++:Summary: 文件管理器（浏览卡里的文件）
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=5522.0
+ 
+-Browse the card filesystem from ML menu.
++在 ML 菜单里浏览存储卡上的文件系统。
+ 
+-Features:
++功能：
+ 
+-* Display file name, size and date
+-* Select files (individual or by extension)
+-* Copy and move files
+-* Delete files
+-* View files (text viewer built-in, other file types via custom handlers)
++* 显示文件名、大小和日期
++* 选择文件（单个选或按扩展名选）
++* 复制和移动文件
++* 删除文件
++* 查看文件（内置文本查看器，其他类型通过自定义处理器）
+diff --git a/modules/fpu_emu/README.rst b/modules/fpu_emu/README.rst
+index e7653ad..462049b 100644
+--- a/modules/fpu_emu/README.rst
++++ b/modules/fpu_emu/README.rst
+@@ -1,13 +1,11 @@
+-FPU Emulation
+-=============
++FPU 模拟
++==========
+ 
+-This modules adds software emulated FPU support to the system.
+-It emulates FPA coprocessor macrocell support (but not VFP).
+-With this emulation, you will be able to use floating point in TCC scripts.
++本模块为系统加上软件模拟的 FPU 支持。
++它模拟 FPA 协处理器的宏单元（不模拟 VFP）。
++有了这套模拟，你就可以在 TCC 脚本里使用浮点运算。
+ 
+ :Author: g3gg0
+-:Summary: Adds FPU emulation support
++:Summary: 增加 FPU 模拟支持
+ :License: GPL
+ :Website: http://www.magiclantern.fm/
+-
+-
+diff --git a/modules/img_name/README.rst b/modules/img_name/README.rst
+index 80b967f..7ac1d6f 100644
+--- a/modules/img_name/README.rst
++++ b/modules/img_name/README.rst
+@@ -1,16 +1,16 @@
+-Image name preferences
+-======================
++图像文件名设置
++==============
+ 
+-This module lets you customize image file names:
++本模块可以自定义图像文件名：
+ 
+-- custom file prefix (IMG_1234.CR2 -> ABCD1234.CR2)
+-- change file number (IMG_1234.CR2 -> IMG_5678.CR2; 
+-  requires restart)
+-- change folder number (DCIM/100CANON -> 123CANON)
++- 自定义文件名前缀（IMG_1234.CR2 -> ABCD1234.CR2）
++- 修改文件编号（IMG_1234.CR2 -> IMG_5678.CR2；
++  需要重新启动）
++- 修改文件夹编号（DCIM/100CANON -> 123CANON）
+ 
+-You will find the new options under the Shoot menu.
++新选项可以在 Shoot（拍摄）菜单里找到。
+ 
+ :Authors: pravdomil, a1ex
+ :License: GPL
+-:Summary: Customize Canon's image file naming (IMG_1234.CR2 -> ABCD1234.CR2)
++:Summary: 自定义佳能照片文件名（IMG_1234.CR2 -> ABCD1234.CR2）
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=21111.0
+diff --git a/modules/io_crypt/README.rst b/modules/io_crypt/README.rst
+index f3c75b2..c3cc7b0 100644
+--- a/modules/io_crypt/README.rst
++++ b/modules/io_crypt/README.rst
+@@ -1,12 +1,10 @@
+-io_crypt
+-========
++文件实时加密
++============
+ 
+-This module hooks file I/O functions and adds an proprietary encryption mechanism.
+-Works on 5D3 and may work on 600D and 7D.
++本模块钩住文件 I/O 函数，加入一套专有的加密机制。
++在 5D3 上可用，600D 和 7D 上可能也能用。
+ 
+ :Author: g3gg0
+ :License: GPL, BigDigits
+-:Summary: Encrypt files in real time
++:Summary: 实时加密文件
+ :Website: http://www.magiclantern.fm/forum/index.php?topic=9963.0
+-
+-
+diff --git a/modules/lua/README.rst b/modules/lua/README.rst
+index 2295e87..0a5497e 100644
+--- a/modules/lua/README.rst
++++ b/modules/lua/README.rst
+@@ -1,19 +1,19 @@
+-Lua scripting
+-=============
++Lua 脚本
++==========
+ 
+-Module for running Lua scripts on the camera.
++在相机上运行 Lua 脚本的模块。
+ 
+-The scripting engine looks for scripts (\*.LUA) in ML/SCRIPTS.
+-Any scripts found get "loaded" at startup by the scripting engine simply running them.
+-Therefore the main body of the script should simply *define* the script's menu and behavior,
+-not actually *execute* anything.
++脚本引擎会在 ML/SCRIPTS 里查找脚本（\*.LUA）。
++启动时找到的脚本都会被“加载”，加载方式就是脚本引擎直接运行它们。
++所以脚本的主体只应该 *定义* 脚本的菜单和行为，
++而不要真的去 *执行* 什么。
+ 
+-The scripting engine will maintain your script's global state from run to run,
+-so any global variables you declare will persist until the camera is turned off.
++脚本引擎会在多次运行之间保留你脚本的全局状态，
++所以你声明的全局变量会一直存在，直到相机关机。
+ 
+-API documentation: http://davidmilligan.github.io/ml-lua/
++API 文档：http://davidmilligan.github.io/ml-lua/
+ 
+ :Authors: dmilligan
+ :License: GPL
+-:Summary: Lua scripting
++:Summary: Lua 脚本
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=14828.0
+diff --git a/modules/pic_view/README.rst b/modules/pic_view/README.rst
+index 8d209d4..15ffd27 100644
+--- a/modules/pic_view/README.rst
++++ b/modules/pic_view/README.rst
+@@ -1,18 +1,18 @@
+-Picture Viewer
+-==============
++图片查看器
++==========
+ 
+-Simple image viewer that integrates with ML file manager (file_man.mo).
++简单的图片查看器，与 ML 文件管理器（file_man.mo）配合使用。
+ 
+-Usage: browse the file system with the file manager, select an image file and choose View.
++用法：用文件管理器浏览文件系统，选中一个图片文件，然后选择 View（查看）。
+ 
+-Supported file types:
++支持的文件类型：
+ 
+-* PPM (ML screenshots)
+-* DNG (silent pictures, raw video frames)
+-* BMP (bitmap images with DryOS palette, uncompressed or RLE)
+-* BMH (ML help files, same as BMP)
+-* 422 (YUV422 images, e.g. dumps from LiveView buffer)
++* PPM（ML 截图）
++* DNG（静音照片、raw 视频帧）
++* BMP（使用 DryOS 调色板的位图，未压缩或 RLE 压缩）
++* BMH（ML 帮助文件，格式同 BMP）
++* 422（YUV422 图像，例如从实时显示缓冲区导出的数据）
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Image viewer that integrates with the file manager.
++:Summary: 与文件管理器配合的图片查看器。
+diff --git a/modules/plot/README.rst b/modules/plot/README.rst
+index 177b58f..9ef380f 100644
+--- a/modules/plot/README.rst
++++ b/modules/plot/README.rst
+@@ -1,11 +1,9 @@
+-Plotting
+-========
++绘图
++======
+ 
+-This module provides an API for other modules to plot graphs.
+-It is used for debugging mainly.
++本模块为其他模块提供绘制图表的 API。
++主要用于调试。
+ 
+ :Author: g3gg0
+ :License: GPL
+-:Summary: Plot graphs
+-
+-
++:Summary: 绘制图表
+diff --git a/modules/raw_twk/README.rst b/modules/raw_twk/README.rst
+index 5f4a1f3..8c66cd7 100644
+--- a/modules/raw_twk/README.rst
++++ b/modules/raw_twk/README.rst
+@@ -1,10 +1,10 @@
+-RAW decoding tweak
+-==================
++RAW 解码加速
++============
+ 
+-An experimental module to speed up MLV/RAW playback by using hardware engines and optimized assembler.
+-EXPECT ANYTHING, UP TO AN EXPLODING CAMERA!!!
++一个实验性模块，用硬件加速引擎和优化过的汇编来加快 MLV/RAW 回放。
++什么都可能发生，相机炸了也不稀奇！！！
+ 
+ :License: GPL
+-:Summary: Speed up MLV/RAW decoding
++:Summary: 加速 MLV/RAW 解码
+ :Authors: g3gg0
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=13163.0
+diff --git a/modules/raw_video/mlv_lite/README.rst b/modules/raw_video/mlv_lite/README.rst
+index 8e0a76e..adbc4f4 100644
+--- a/modules/raw_video/mlv_lite/README.rst
++++ b/modules/raw_video/mlv_lite/README.rst
+@@ -1,18 +1,16 @@
+-Raw video v1.1 (MLV Lite)
++RAW 视频 v1.1（MLV Lite）
+ =========================
+ 
+-Records 14-bit RAW video.
++录制 14 位 RAW 视频。
+ 
+-This is the original RAW recording module updated to MLV file format
+-(credits: dmilligan), but without the extra features from mlv_rec.
+-The performance should be identical to the old raw_rec v1.0.
++这是最初的 RAW 录制模块，改用 MLV 文件格式（致谢：dmilligan），
++但不包含 mlv_rec 的额外功能。性能应当与旧的 raw_rec v1.0 相同。
+ 
+-You may want to load mlv_play for reviewing clips.
++建议同时加载 mlv_play 用于回看片段。
+ 
+-For details, please see the "Raw Video" section on the Magic Lantern forum.
++详见魔灯论坛的 "Raw Video" 版块。
+ 
+ :Authors: g3gg0, a1ex, dmilligan
+ :License: GPL
+-:Summary: Records 14-bit RAW video
++:Summary: 录制 14 位 RAW 视频
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=16650.0
+-
+diff --git a/modules/raw_video/mlv_play/README.rst b/modules/raw_video/mlv_play/README.rst
+index a76e0f7..eefa878 100644
+--- a/modules/raw_video/mlv_play/README.rst
++++ b/modules/raw_video/mlv_play/README.rst
+@@ -1,21 +1,21 @@
+-MLV Player
++MLV 播放器
+ ==========
+ 
+-Plays Magic Lantern video files (both MLV and RAW).
+-You can select videos for playback in the file_man module,
+-or you can press the PLAY key in LV to play the most recent recording.
++播放魔灯的视频文件（MLV 与 RAW 两种）。
++可以在 file_man 模块里选择要回放的视频，
++也可以在实时显示下按 PLAY 键播放最近一段录像。
+ 
+-* "all": play every video frame
+-* "exact": drop video frames to match recorded FPS
++* "all"：逐帧播放所有画面
++* "exact"：丢帧以匹配录制时的帧率
+ 
+-Keys:
++按键：
+ 
+-* SET: use the on-screen menu
+-* PLAY: pause or resume playback
+-* INFO: toggle display of video information
+-* wheel: switch to previous or next video
++* SET：呼出屏幕菜单
++* PLAY：暂停 / 继续播放
++* INFO：切换视频信息显示
++* 滚轮：切换上一个 / 下一个视频
+ 
+ :License: GPL
+-:Summary: Play MLV/RAW
++:Summary: 播放 MLV/RAW 视频
+ :Authors: g3gg0, a1ex, ayshih
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=9062.0
+diff --git a/modules/raw_video/mlv_rec/README.rst b/modules/raw_video/mlv_rec/README.rst
+index 6ff430e..3ce202c 100644
+--- a/modules/raw_video/mlv_rec/README.rst
++++ b/modules/raw_video/mlv_rec/README.rst
+@@ -1,13 +1,13 @@
+-Raw video v2.0 (MLV)
++RAW 视频 v2.0（MLV）
+ ====================
+ 
+-Records 14-bit RAW video in MLV format (with metadata).
++以 MLV 格式录制 14 位 RAW 视频（带元数据）。
+ 
+-You may want to load mlv_snd for recording sound and mlv_play for reviewing clips.
++建议同时加载 mlv_snd 录音、mlv_play 回看片段。
+ 
+-For details, please see the "Raw Video" section on the Magic Lantern forum.
++详见魔灯论坛的 "Raw Video" 版块。
+ 
+ :Authors: g3gg0, a1ex
+ :License: GPL
+-:Summary: Records 14-bit RAW video
++:Summary: 录制 14 位 RAW 视频
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=7122.0
+diff --git a/modules/raw_video/mlv_snd/README.rst b/modules/raw_video/mlv_snd/README.rst
+index 1ad930b..77a1f72 100644
+--- a/modules/raw_video/mlv_snd/README.rst
++++ b/modules/raw_video/mlv_snd/README.rst
+@@ -1,9 +1,9 @@
+-MLV Sound Support
+-=================
++MLV 声音支持
++============
+ 
+-With this module, mlv_rec is extended by sound recording support.
++加载后可为 mlv_rec 增加录音功能。
+ 
+ :Author: g3gg0
+ :License: GPL
+-:Summary: Adds sound recording functionality to mlv_rec
++:Summary: 为 mlv_rec 增加录音功能
+ :Website: http://www.magiclantern.fm/
+diff --git a/modules/raw_video/raw_vidx/README.rst b/modules/raw_video/raw_vidx/README.rst
+index f1221fc..ba0738f 100644
+--- a/modules/raw_video/raw_vidx/README.rst
++++ b/modules/raw_video/raw_vidx/README.rst
+@@ -1,18 +1,15 @@
+-Raw video test
+-=========================
++RAW 视频测试
++============
+ 
+-Records RAW video.
++录制 RAW 视频。
+ 
+-This is a simplified reimplementation of raw video recording,
+-with very few features.
++这是 RAW 视频录制的一个简化重实现，功能极少。
+ 
+-raw_vidX is eXperimental.  It's designed to be preserved as
+-a minimal example of raw video, for testing new ports, etc.
++raw_vidX 是实验性的，定位是保留一个 RAW 视频的最小示例，
++用于测试新的相机移植等。
+ 
+-Symbol names are very likely to conflict with raw_vid module.
+-Do not have both modules on the same cam.
++符号名很可能与 raw_vid 模块冲突，不要在同一台相机上同时放这两个模块。
+ 
+ :Authors: names_are_hard
+ :License: GPLv2
+-:Summary: Records RAW video
+-
++:Summary: 录制 RAW 视频
+diff --git a/modules/rbf_read.py b/modules/rbf_read.py
+index 5b05408..14ee16d 100644
+--- a/modules/rbf_read.py
++++ b/modules/rbf_read.py
+@@ -62,5 +62,12 @@ def rbf_init_font(file):
+ def extent_func(string):
+     w = 0
+     for c in string:
+-        w += font.wTable[ord(c) - font.charFirst]
++        idx = ord(c) - font.charFirst
++        if 0 <= idx < len(font.wTable):
++            w += font.wTable[idx]
++        elif ord(c) > 0x7F:
++            # [汉化] CJK 等非 ASCII 字符：按约半角 2 倍宽度估算
++            w += max(6, (font.wTable[ord('m') - font.charFirst] if 0 <= ord('m') - font.charFirst < len(font.wTable) else 7) * 2)
++        else:
++            w += 7
+     return (w, 0)
+diff --git a/modules/script/README.rst b/modules/script/README.rst
+index 03e2121..710cc13 100644
+--- a/modules/script/README.rst
++++ b/modules/script/README.rst
+@@ -1,10 +1,8 @@
+-Scripting GUI
+-=============
++脚本图形界面
++============
+ 
+-Scripting GUI (work in progress)
++脚本图形界面（开发中）
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Scripting GUI (work in progress)
+-
+-
++:Summary: 脚本图形界面（开发中）
+diff --git a/modules/sd_clock/README.rst b/modules/sd_clock/README.rst
+index 80e7160..e5a72c6 100644
+--- a/modules/sd_clock/README.rst
++++ b/modules/sd_clock/README.rst
+@@ -1,20 +1,15 @@
+-SD overclocking
+-===============
++SD 卡超频
++===========
+ 
+-On Digic 5 bodies, change SD UHS access speeds, partly via accessing the SD
+-device directly, partly via patching ROM used for normal DryOS configuration
+-of the device.
++在 Digic 5 机身上改变 SD 卡的 UHS 访问速度，一部分靠直接访问 SD 设备，
++一部分靠给 DryOS 正常配置该设备所用的 ROM 打补丁。
+ 
+-On Digic 4, a different clock is changed, with similar results.  No ROM
+-patches are required.
++在 Digic 4 上改的是另一个时钟，效果类似。不需要打 ROM 补丁。
+ 
+-This is not well understood, mostly empirically determined.  There is
+-definite risk.  Field tests suggest it is not very risky in practice;
+-very few reports of damaged cards, some reports of lost data.  Problems
+-are more likely to occur at higher speeds.  Some cards tolerate higher
+-speeds much better than others.
++这方面的原理了解得还不透彻，大多是靠实验摸出来的。风险确实存在。
++实拍测试说明实际风险不大；损坏存储卡的报告极少，也有丢数据的报告。
++速度越高越容易出问题。有些卡对高速的耐受性明显好于其他卡。
+ 
+ :Author: a1ex, Danne, theBilalFkahouri
+ :License: GPL
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=12862.0
+-
+diff --git a/modules/selftest/README.rst b/modules/selftest/README.rst
+index d8c4fbc..6e38a9d 100644
+--- a/modules/selftest/README.rst
++++ b/modules/selftest/README.rst
+@@ -1,14 +1,14 @@
+-Self-testing routines
+-=====================
++自检例程
++========
+ 
+-Testing routines for ML internals:
++ML 内部功能的测试例程：
+ 
+-- stubs tests
+-- memory tests
+-- various burn-in tests
++- 存根（stubs）测试
++- 内存测试
++- 各种老化测试
+ 
+-Please run these tests every now and then; when they fail, please report a bug.
++请时不时跑一下这些测试；如果失败了，请报告 bug。
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Stability tests
++:Summary: 稳定性测试
+diff --git a/modules/silent/README.rst b/modules/silent/README.rst
+index fed74c9..c64987b 100644
+--- a/modules/silent/README.rst
++++ b/modules/silent/README.rst
+@@ -1,20 +1,20 @@
+-Silent Pictures
+-===============
++静音拍摄
++========
+ 
+-Take pictures in LiveView without shutter actuations.
+-Format: 14-bit DNG, low-resolution, depending on LiveView mode (1080p, 720p, zoom and so on).
++在实时显示（LiveView）下拍照，不触发快门。
++格式：14-bit DNG，低分辨率，具体取决于实时显示模式（1080p、720p、放大等）。
+ 
+-You may want to load pic_view & file_man for reviewing pictures.
++想回看照片的话，可以加载 pic_view 和 file_man。
+ 
+-Modes:
++模式：
+ 
+-* Simple: press the shutter halfway to take a picture.
+-* Burst: take pictures until memory gets full, then save to card.
+-* End Trigger: take pics continuously, save last few pics to card.
+-* Best Shots: take pics continuously, save the best (focused) pics.
+-* Slit-Scan: distorted pictures for funky effects.
++* 简单：半按快门拍一张。
++* 连拍：一直拍到内存满，再存到卡里。
++* 结束触发：持续拍摄，把最后几张存到卡里。
++* 最佳：持续拍摄，保存最清晰（合焦）的几张。
++* 扫描（Slit-Scan）：画面会被拉伸扭曲，出一些古怪好玩的效果。
+ 
+ :Author: a1ex
+ :License: GPL
+-:Summary: Take pictures in LiveView without shutter actuation
++:Summary: 在实时显示下不触发快门拍照
+ :Forum: http://www.magiclantern.fm/forum/index.php?topic=5240.0
+diff --git a/modules/tcc/README.rst b/modules/tcc/README.rst
+index 94b9056..b6680cb 100644
+--- a/modules/tcc/README.rst
++++ b/modules/tcc/README.rst
+@@ -1,13 +1,11 @@
+-tcc
+-========
++TCC 编译器
++==========
+ 
+-Please write a one-page description for your module here.
++请在这里为你的模块写一页说明。
+ 
+-You may also add some metadata:
++你也可以加一些元数据：
+ 
+ .. meta::
+     :Author: <your name here>
+     :License: <your license here>
+     :Website: <your website here>
+-
+-
+diff --git a/modules/yolo/README.rst b/modules/yolo/README.rst
+index a1b544c..7e8ddb2 100644
+--- a/modules/yolo/README.rst
++++ b/modules/yolo/README.rst
+@@ -1,10 +1,9 @@
+-YOLO
+-========
++YOLO 目标检测
++=============
+ 
+-Use YOLOv4 to one-shot detect and categorise objects shown on screen.
++用 YOLOv4 一次性地检测并分类画面中出现的物体。
+ 
+ :Author: names_are_hard
+ :License: GPLv2
+-:Summary: YOLO object detection
++:Summary: YOLO 目标检测
+ :Website: https://github.com/reticulatedpines/magiclantern_simplified
+-
+diff --git a/platform/70D.112/Makefile b/platform/70D.112/Makefile
+index 508e2c9..184082c 100644
+--- a/platform/70D.112/Makefile
++++ b/platform/70D.112/Makefile
+@@ -10,7 +10,7 @@ FIR_BASE = 0x800120
+ MAIN_FIRMWARE_ADDR = 0xFF0C0000
+ PLATFORM_ARCH = armv5te
+ 
+-ML_SRC_EXTRA_OBJS = $(BUILD_DIR)/afma.o $(BUILD_DIR)/reloc.o
++ML_SRC_EXTRA_OBJS = $(BUILD_DIR)/afma.o $(BUILD_DIR)/reloc.o $(BUILD_DIR)/zh.o
+ 
+ #we keep rec indicators enabled but
+ #bitrate stuff is disabled in features.h
+@@ -23,3 +23,6 @@ ML_BOOT_OBJ = boot-d45-am.o
+ 
+ include ../Makefile
+ .DEFAULT_GOAL := $(BUILD_DIR)/cam_complete
++
++# [兼容] no-error-last
++CFLAGS += -Wno-error
+diff --git a/platform/70D.112/features.h b/platform/70D.112/features.h
+index 5095eea..c6f042b 100644
+--- a/platform/70D.112/features.h
++++ b/platform/70D.112/features.h
+@@ -33,3 +33,9 @@
+ /* Audio Features */
+ #define FEATURE_AUDIO_METERS
+ #define FEATURE_AUDIO_REMOTE_SHOT
++
++/* [zhtrim-marker] 为汉化腾空间：关掉 70D 上无意义的功能 */
++#undef FEATURE_GPS_TWEAKS
++#undef FEATURE_EYEFI_TRICKS
++#undef FEATURE_VOICE_TAGS
++#undef FEATURE_DONT_CLICK_ME
+diff --git a/src/bmp.c b/src/bmp.c
+index b63f332..1cc7385 100755
+--- a/src/bmp.c
++++ b/src/bmp.c
+@@ -26,6 +26,7 @@
+ 
+ #include "dryos.h"
+ #include "bmp.h"
++#include "zh.h"
+ #include "font.h"
+ #include "compositor.h"
+ #include <stdarg.h>
+@@ -460,7 +461,7 @@ bmp_printf(
+     vsnprintf( bmp_printf_buf, sizeof(bmp_printf_buf)-1, fmt, ap );
+     va_end( ap );
+ 
+-    return bmp_puts( fontspec, &x, &y, bmp_printf_buf );
++    return bmp_puts( fontspec, &x, &y, ml_tr(bmp_printf_buf) );
+ }
+ 
+ // for very large strings only
+@@ -483,7 +484,7 @@ big_bmp_printf(
+         vsnprintf( bmp_printf_buf, sizeof(bmp_printf_buf)-1, fmt, ap );
+         va_end( ap );
+ 
+-        ans = bmp_puts( fontspec, &x, &y, bmp_printf_buf );
++        ans = bmp_puts( fontspec, &x, &y, ml_tr(bmp_printf_buf) );
+     )
+     return ans;
+ }
+diff --git a/src/menu.c b/src/menu.c
+index 7c0f3b8..1c974ad 100755
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -31,6 +31,7 @@
+ #include "lens.h"
+ #include "font.h"
+ #include "menu.h"
++#include "zh.h"
+ #include "beep.h"
+ #include "zebra.h"
+ #include "focus.h"
+@@ -4117,7 +4118,13 @@ void menus_display(
+                     //~ bmp_printf(FONT_MED, 720 - strlen(menu->name)*font_med.width, 50, menu->name);
+                 //~ else
+                 if (!junkie_mode)
+-                    bmp_printf(FONT(FONT_CANON, fg, NO_BG_ERASE), 5, y, "%s", menu->name);
++                    {
++                          const char* ztab = ml_tr(menu->name);
++                          if (ztab != menu->name)
++                              zh_draw_text(5, y, ztab, 40, FONT(FONT_CANON, fg, NO_BG_ERASE));
++                          else
++                              bmp_printf(FONT(FONT_CANON, fg, NO_BG_ERASE), 5, y, "%s", menu->name);
++                      }
+                 
+                 int x1 = x - 1;
+                 int x2 = x1 + icon_spacing + 2;
+diff --git a/src/posix.c b/src/posix.c
+index 41044e3..f4b0d97 100644
+--- a/src/posix.c
++++ b/src/posix.c
+@@ -92,3 +92,9 @@ char *strcat(char *dest, const char *src)
+ }
+ 
+ 
++
++/* [abort-stub-marker] gcc10 libgcc(unwind-arm) 需要，ML 不用 C++ 异常 */
++void abort(void) { for (;;) ; }
++void __aeabi_unwind_cpp_pr0(void) {}
++void __aeabi_unwind_cpp_pr1(void) {}
++void __aeabi_unwind_cpp_pr2(void) {}
+diff --git a/src/rbf_font.c b/src/rbf_font.c
+index 942aca3..01e14e1 100755
+--- a/src/rbf_font.c
++++ b/src/rbf_font.c
+@@ -3,6 +3,7 @@
+ #include "bmp.h"
+ #include "beep.h"
+ #include "rbf_font.h"
++#include "zh.h"
+ 
+ extern uint32_t ml_refresh_display_needed;
+ 
+@@ -19,6 +20,35 @@ static int rbf_font_load(char *file, font* f, int maxchar);
+ static inline int rbf_font_height(font *rbf_font);
+ static inline int rbf_char_width(font *rbf_font, int ch);
+ 
++/* [汉化] 中文字符宽度；非中文回退到原字体宽度 */
++static int rbf_text_step_width(font *rbf_font, const char *s)
++{
++    int adv = 1;
++    int cp = zh_utf8_decode(s, &adv);
++    if (cp >= 0)
++    {
++        int w = zh_char_width(rbf_font->hdr.height, cp);
++        if (w > 0) return w;
++    }
++    return rbf_char_width(rbf_font, *s);
++}
++
++static int rbf_text_advance(font *rbf_font, const char **ps)
++{
++    const char *s = *ps;
++    int adv = 1;
++    int cp = zh_utf8_decode(s, &adv);
++    if (cp >= 0)
++    {
++        int w = zh_char_width(rbf_font->hdr.height, cp);
++        if (w > 0) { *ps = s + adv; return w; }
++    }
++    *ps = s + 1;
++    return rbf_char_width(rbf_font, *s);
++}
++
++
++
+ //-------------------------------------------------------------------
+ static int RBF_HDR_MAGIC1 = 0x0DF00EE0;
+ static int RBF_HDR_MAGIC2 = 0x00000003;
+@@ -248,6 +278,13 @@ int rbf_str_width(font *rbf_font, const char *str) {
+         }
+         else
+         {
++            int adv = 1;
++            int cp = zh_utf8_decode(str, &adv);
++            if (cp >= 0)
++            {
++                int w = zh_char_width(rbf_font->hdr.height, cp);
++                if (w > 0) { l += w; str += adv; continue; }
++            }
+             l += rbf_char_width(rbf_font, *str);
+         }
+         str++;
+@@ -260,8 +297,8 @@ int rbf_str_width(font *rbf_font, const char *str) {
+ int rbf_str_clipped_width(font *rbf_font, const char *str, int maxlen) {
+     int l = 0;
+     // Calculate how long the string is in pixels (possibly clipped to 'maxlen')
+-    while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen)
+-        l+=rbf_char_width(rbf_font, *str++);
++    while (*str && l+rbf_text_step_width(rbf_font, str)<=maxlen)
++        l+=rbf_text_advance(rbf_font, &str);
+ 
+     return l;
+ }
+@@ -270,8 +307,8 @@ int rbf_strlen_clipped(font *rbf_font, const char *str, int maxlen) {
+     int l = 0;
+     // Calculate how long the string is in characters (possibly clipped to 'maxlen')
+     char* str0 = (char*) str;
+-    while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen)
+-        l+=rbf_char_width(rbf_font, *str++);
++    while (*str && l+rbf_text_step_width(rbf_font, str)<=maxlen)
++        l+=rbf_text_advance(rbf_font, &str);
+ 
+     return str - str0;
+ }
+@@ -388,6 +425,15 @@ static int rbf_draw_string_c(font *rbf_font, int x, int y, const char *str, int
+               i++;
+               continue;
+           }
++          {
++              int adv = 1;
++              int cp = zh_utf8_decode(str, &adv);
++              if (cp >= 0)
++              {
++                  int w = zh_draw_char(x+l, y, cp, rbf_font->hdr.height, (i==c)?fontspec1:fontspec2);
++                  if (w > 0) { l += w; str += adv; ++i; continue; }
++              }
++          }
+           l+=rbf_draw_char(rbf_font, x+l, y, *str++, (i==c)?fontspec1:fontspec2);
+           ++i;
+      }
+@@ -443,8 +489,26 @@ static int rbf_draw_clipped_string(font *rbf_font, int x, int y, const char *str
+         // Draw chars from string up to max pixel length
+         indent = 1;
+         int condensed = 0;
+-        while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen)
++        while (*str && l+rbf_text_step_width(rbf_font, str)<=maxlen)
+         {
++            {
++                int _adv = 1;
++                int _cp = zh_utf8_decode(str, &_adv);
++                if (_cp >= 0)
++                {
++                    int _w = zh_draw_char(x+l, y, _cp, rbf_font->hdr.height,
++                                          fontspec | (condensed ? FONT_CONDENSED : 0));
++                    if (_w > 0)
++                    {
++                        /* 注意：先记录起点，绘制后只填"拉伸空隙"，不能覆盖字形本身 */
++                        int _l0 = l;
++                        l += _w;
++                        if (should_fill && l > _l0) bmp_fill(bg, x+_l0, y, l-_l0, rbf_font->hdr.height);
++                        i++; str += _adv;
++                        continue;
++                    }
++                }
++            }
+             l += rbf_draw_char(rbf_font, x+l, y, *str, fontspec | (condensed ? FONT_CONDENSED : 0) );
+             int l0 = l;
+ 
+@@ -480,8 +544,17 @@ static int rbf_draw_clipped_string(font *rbf_font, int x, int y, const char *str
+     else
+     {
+         // Draw chars from string up to max pixel length
+-        while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen)
++        while (*str && l+rbf_text_step_width(rbf_font, str)<=maxlen)
+         {
++            {
++                int adv = 1;
++                int cp = zh_utf8_decode(str, &adv);
++                if (cp >= 0)
++                {
++                    int w = zh_draw_char(x+l, y, cp, rbf_font->hdr.height, fontspec);
++                    if (w > 0) { l += w; str += adv; ++i; continue; }
++                }
++            }
+             l+=rbf_draw_char(rbf_font, x+l, y, *str++, fontspec);
+             i++;
+         }
+diff --git a/src/shoot.c b/src/shoot.c
+index 504b01d..c1ab9bc 100644
+--- a/src/shoot.c
++++ b/src/shoot.c
+@@ -5054,13 +5054,13 @@ static void display_trap_focus_msg()
+     switch(trap_focus_msg)
+     {
+         case TRAP_ERR_CFN:
+-            msg = "Trap Focus:     \nCFn Fail. Set AF\n to shutter btn ";
++            msg = "陷阱对焦:       \nCFn失败,请把AF\n设到快门键      ";
+             break;
+         case TRAP_IDLE:
+-            msg = "Trap Focus:     \nIDLE, press half\nshutter shortly ";
++            msg = "陷阱对焦:       \n空闲,请短暂半按\n快门            ";
+             break;
+         case TRAP_ACTIVE:
+-            msg = "Trap Focus:     \nACTIVE, keys are\ncurrently locked";
++            msg = "陷阱对焦:       \n已激活,按键暂时\n锁定            ";
+             break;
+     }
+     
+diff --git a/src/zh.c b/src/zh.c
+new file mode 100755
+index 0000000..7a90c32
+--- /dev/null
++++ b/src/zh.c
+@@ -0,0 +1,307 @@
++/** \file
++ * 卡上汉化数据（zh.bin）的加载、翻译查表与中文字模绘制。
++ *
++ * 关键设计（之前崩溃的教训）：
++ *   - **绝不在绘制路径里做文件 IO**：ML 的 bmp_printf 常在 BMP_LOCK 里调用，
++ *     在里面读卡会死锁 → 屏幕变黑、只能拔电池。
++ *     所以用 INIT_FUNC 在 ml_init 任务里预加载；加载失败就保持英文。
++ *   - 数据文件做严格校验（magic/大小/偏移范围），任何异常都回退英文，绝不越界。
++ *
++ * 数据文件：ML/ZH/ZH.BIN（由 make_zh_bin.py 生成）
++ */
++#include "dryos.h"
++#include "bmp.h"
++#include "tasks.h"
++#include "fio-ml.h"
++#include "zh.h"
++
++#define ZH_MAGIC 0x5A483031u   /* 'ZH01' */
++#define ZH_MAX_TIERS 4
++#define ZH_MAX_BYTES (2 * 1024 * 1024)
++
++static uint8_t* zh_data = 0;
++static uint32_t zh_size = 0;
++static int zh_ready = 0;
++
++static uint32_t zh_n_cp = 0, zh_cp_off = 0;
++static uint32_t zh_n_tr = 0, zh_tr_off = 0, zh_blob_off = 0;
++static uint32_t zh_tier_off[ZH_MAX_TIERS] = {0};
++static uint8_t  zh_tier_w[ZH_MAX_TIERS] = {0};
++static uint8_t  zh_tier_h[ZH_MAX_TIERS] = {0};
++static uint16_t zh_tier_stride[ZH_MAX_TIERS] = {0};
++
++static inline uint32_t rd32(uint32_t off)
++{
++    const uint8_t* p = zh_data + off;
++    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
++}
++
++static inline const char* str_at(uint32_t off)
++{
++    return (const char*)(zh_data + off);
++}
++
++/** 偏移是否安全落在文件内（size 由调用方传入，校验时 zh_size 还没赋值） */
++static int off_ok(uint32_t size, uint32_t off, uint32_t need)
++{
++    return off < size && need <= size && off + need <= size;
++}
++
++/** 打开 ML/ZH/ZH.BIN 并加载；失败返回 0（保持英文） */
++int zh_init(void)
++{
++    if (zh_ready) return 1;
++
++
++    static const char* names[] = {
++        "ML/ZH/ZH.BIN", "ML/zh/zh.bin", "ML/Zh/Zh.bin", "ML/zh/ZH.BIN", "ML/ZH/zh.bin"
++    };
++    FILE* f = 0;
++    for (unsigned i = 0; i < sizeof(names)/sizeof(names[0]); i++)
++    {
++        f = FIO_OpenFile(names[i], O_RDONLY | O_SYNC);
++        if (f) { printf("[zh] 打开 %s\n", names[i]); break; }
++    }
++    if (!f)
++    {
++        printf("[zh] 找不到 zh.bin\n");
++        return 0;
++    }
++
++    uint8_t hdr[64];
++    int r = FIO_ReadFile(f, hdr, sizeof(hdr));
++    if (r < 64) { FIO_CloseFile(f); printf("[zh] 头读取失败\n"); return 0; }
++
++    uint32_t magic = (uint32_t)hdr[0] | ((uint32_t)hdr[1] << 8) | ((uint32_t)hdr[2] << 16) | ((uint32_t)hdr[3] << 24);
++    if (magic != ZH_MAGIC) { FIO_CloseFile(f); printf("[zh] magic 不符\n"); return 0; }
++
++    uint32_t total = (uint32_t)hdr[60] | ((uint32_t)hdr[61] << 8) | ((uint32_t)hdr[62] << 16) | ((uint32_t)hdr[63] << 24);
++    if (total < 4096 || total > ZH_MAX_BYTES) { FIO_CloseFile(f); printf("[zh] 大小异常\n"); return 0; }
++
++    uint8_t* buf = (uint8_t*)malloc(total);
++    if (!buf) { FIO_CloseFile(f); printf("[zh] 内存不足\n"); return 0; }
++
++    /* ML 的 FIO_ReadFile 单次最多 8192 字节（fio-ml.c 有断言），必须分块读 */
++    memcpy(buf, hdr, sizeof(hdr));
++    uint32_t left = total - sizeof(hdr);
++    uint8_t* dst = buf + sizeof(hdr);
++    int read_ok = 1;
++    while (left > 0)
++    {
++        uint32_t chunk = left > 8192 ? 8192 : left;
++        int got = FIO_ReadFile(f, dst, chunk);
++        if (got != (int)chunk)
++        {
++            read_ok = 0;
++            break;
++        }
++        dst += chunk;
++        left -= chunk;
++    }
++    FIO_CloseFile(f);
++    if (!read_ok)
++    {
++        free(buf);
++        printf("[zh] 读取不全\n");
++        return 0;
++    }
++
++    /* 解析头部（先写入临时变量，校验通过才采纳） */
++    uint8_t* p = buf;
++    uint32_t n_cp   = (uint32_t)p[4]  | ((uint32_t)p[5]  << 8) | ((uint32_t)p[6]  << 16) | ((uint32_t)p[7] << 24);
++    uint32_t cp_off = (uint32_t)p[8]  | ((uint32_t)p[9]  << 8) | ((uint32_t)p[10] << 16) | ((uint32_t)p[11] << 24);
++    uint32_t n_tiers = (uint32_t)p[12] | ((uint32_t)p[13] << 8) | ((uint32_t)p[14] << 16) | ((uint32_t)p[15] << 24);
++    uint32_t tier_off[ZH_MAX_TIERS] = {0};
++    for (uint32_t i = 0; i < ZH_MAX_TIERS; i++)
++        tier_off[i] = (uint32_t)p[16 + 4*i] | ((uint32_t)p[17 + 4*i] << 8)
++                    | ((uint32_t)p[18 + 4*i] << 16) | ((uint32_t)p[19 + 4*i] << 24);
++    uint32_t q = 16 + 4 * ZH_MAX_TIERS;   /* 随档数自动调整 */
++    uint8_t tw[ZH_MAX_TIERS], th[ZH_MAX_TIERS];
++    uint16_t ts[ZH_MAX_TIERS];
++    for (uint32_t i = 0; i < ZH_MAX_TIERS; i++) tw[i] = p[q++];
++    for (uint32_t i = 0; i < ZH_MAX_TIERS; i++) th[i] = p[q++];
++    for (uint32_t i = 0; i < ZH_MAX_TIERS; i++) { ts[i] = (uint16_t)(p[q] | (p[q+1] << 8)); q += 2; }
++    uint32_t n_tr   = (uint32_t)p[q]   | ((uint32_t)p[q+1] << 8) | ((uint32_t)p[q+2] << 16) | ((uint32_t)p[q+3] << 24); q += 4;
++    uint32_t tr_off = (uint32_t)p[q]   | ((uint32_t)p[q+1] << 8) | ((uint32_t)p[q+2] << 16) | ((uint32_t)p[q+3] << 24); q += 4;
++    uint32_t bl_off = (uint32_t)p[q]   | ((uint32_t)p[q+1] << 8) | ((uint32_t)p[q+2] << 16) | ((uint32_t)p[q+3] << 24); q += 4;
++
++    /* 校验：任何一项不合法就放弃（绝不让坏数据进绘制路径） */
++    int bad = 0;
++    if (n_tiers < 1 || n_tiers > ZH_MAX_TIERS) bad |= 1;
++    if (n_cp == 0 || n_cp > 5000) bad |= 2;
++    if (!off_ok(total, cp_off, 4 * n_cp)) bad |= 4;
++    for (uint32_t i = 0; i < ZH_MAX_TIERS; i++)
++    {
++        if (tw[i] < 8 || tw[i] > 64 || th[i] < 8 || th[i] > 64 || ts[i] < 1 || ts[i] > 16) bad |= 8;
++        if (!off_ok(total, tier_off[i], (uint32_t)ts[i] * th[i] * n_cp)) bad |= 16;
++    }
++    if (n_tr == 0 || n_tr > 8000) bad |= 32;
++    if (!off_ok(total, tr_off, 8 * n_tr)) bad |= 64;
++    if (!off_ok(total, bl_off, 1)) bad |= 128;
++
++    if (bad)
++    {
++        free(buf);
++        printf("[zh] 数据校验失败 bad=%x\n", bad);
++        return 0;
++    }
++
++    zh_data = buf;
++    zh_size = total;
++    zh_n_cp = n_cp;   zh_cp_off = cp_off;
++    zh_n_tr = n_tr;   zh_tr_off = tr_off;   zh_blob_off = bl_off;
++    for (uint32_t i = 0; i < ZH_MAX_TIERS; i++)
++    {
++        zh_tier_off[i] = tier_off[i];
++        zh_tier_w[i] = tw[i];
++        zh_tier_h[i] = th[i];
++        zh_tier_stride[i] = ts[i];
++    }
++    zh_ready = 1;
++    printf("[zh] 已加载 %d B：%d 字形 / %d 翻译\n", (int)zh_size, (int)zh_n_cp, (int)zh_n_tr);
++
++    return 1;
++}
++
++int zh_is_ready(void) { return zh_ready; }
++
++/** 整串翻译：命中返回中文，否则原样返回（纯内存查表，绝不做 IO） */
++const char* ml_tr(const char* s)
++{
++    if (!zh_ready || !s || !*s) return s;
++    if (!zh_n_tr) return s;
++
++    uint32_t lo = 0, hi = zh_n_tr - 1;
++    while (lo <= hi)
++    {
++        uint32_t mid = (lo + hi) / 2;
++        uint32_t e = zh_tr_off + 8 * mid;
++        uint32_t ko = rd32(e);
++        uint32_t vo = rd32(e + 4);
++        if (ko >= zh_size || vo >= zh_size) return s;
++        const char* key = str_at(ko);
++        int cmp = strcmp(s, key);
++        if (cmp == 0) return str_at(vo);
++        if (cmp < 0)
++        {
++            if (mid == 0) break;
++            hi = mid - 1;
++        }
++        else lo = mid + 1;
++    }
++    return s;
++}
++
++/** 码点二分查询，返回字形下标，找不到返回 -1 */
++static int zh_find(int cp)
++{
++    if (!zh_ready) return -1;
++    int lo = 0, hi = (int)zh_n_cp - 1;
++    while (lo <= hi)
++    {
++        int mid = (lo + hi) / 2;
++        int v = (int)rd32(zh_cp_off + 4 * mid);
++        if (v == cp) return mid;
++        if (v < cp) lo = mid + 1; else hi = mid - 1;
++    }
++    return -1;
++}
++
++static int zh_pick_tier(int font_h)
++{
++    if (font_h <= 16) return 0;
++    if (font_h <= 26) return 1;
++    if (font_h <= 38) return 2;
++    return 3;   /* 顶部标签用更大字档 */
++}
++
++/** 中文字形宽度；非中文返回 -1 */
++int zh_char_width(int font_h, int cp)
++{
++    if (zh_find(cp) < 0) return -1;
++    return zh_tier_w[zh_pick_tier(font_h)];
++}
++
++/** 画一个中文字形，返回推进宽度；非中文返回 -1 */
++int zh_draw_char(int x, int y, int cp, int font_h, uint32_t fontspec)
++{
++    int idx = zh_find(cp);
++    if (idx < 0) return -1;
++
++    int tier = zh_pick_tier(font_h);
++    int w = zh_tier_w[tier];
++    int h = zh_tier_h[tier];
++    int stride = zh_tier_stride[tier];
++    const uint8_t* g = zh_data + zh_tier_off[tier] + (uint32_t)idx * stride * h;
++
++    uint8_t* vram = bmp_vram();
++    uint32_t fg = FONT_FG(fontspec);
++    uint32_t bg = FONT_BG(fontspec);
++
++    /* 字模比行高小，垂直居中（避免中文贴顶、与英文不协调） */
++    int yoff = (font_h - h) / 2 - 2;   /* 略微上移，避免下缘被行底裁掉 */
++    if (yoff < 0) yoff = 0;
++
++    for (int yy = 0; yy < h; yy++)
++    {
++        int py = y + yoff + yy;
++        if (py < BMP_H_MINUS) continue;
++        if (py >= BMP_H_PLUS) break;
++        for (int xx = 0; xx < w; xx++)
++        {
++            int px = x + xx;
++            if (px < BMP_W_MINUS) continue;
++            if (px >= BMP_W_PLUS) break;
++            int on = (g[yy * stride + (xx >> 3)] >> (xx & 7)) & 1;
++            bmp_putpixel_fast(vram, px, py, on ? (uint8_t)fg : (uint8_t)bg);
++        }
++    }
++    return w;
++}
++
++/** UTF-8 解码：返回码点，*adv = 字节数；ASCII 返回 -1 */
++int zh_utf8_decode(const char* s, int* adv)
++{
++    const unsigned char* p = (const unsigned char*)s;
++    unsigned char c0 = p[0];
++    if (c0 < 0x80) { *adv = 1; return -1; }
++    if ((c0 & 0xE0) == 0xC0 && (p[1] & 0xC0) == 0x80)
++    {
++        *adv = 2;
++        return ((c0 & 0x1F) << 6) | (p[1] & 0x3F);
++    }
++    if ((c0 & 0xF0) == 0xE0 && (p[1] & 0xC0) == 0x80 && (p[2] & 0xC0) == 0x80)
++    {
++        *adv = 3;
++        return ((c0 & 0x0F) << 12) | ((p[1] & 0x3F) << 6) | (p[2] & 0x3F);
++    }
++    if ((c0 & 0xF8) == 0xF0 && (p[1] & 0xC0) == 0x80 && (p[2] & 0xC0) == 0x80 && (p[3] & 0xC0) == 0x80)
++    {
++        *adv = 4;
++        return ((c0 & 0x07) << 18) | ((p[1] & 0x3F) << 12) | ((p[2] & 0x3F) << 6) | (p[3] & 0x3F);
++    }
++    *adv = 1;
++    return -1;
++}
++
++/** 画一整串文字（只处理中文，ASCII 由调用方处理）；返回推进宽度 */
++int zh_draw_text(int x, int y, const char* s, int font_h, uint32_t fontspec)
++{
++    int l = 0;
++    while (*s)
++    {
++        if (*s == '\n') { s++; continue; }
++        int adv = 1;
++        int cp = zh_utf8_decode(s, &adv);
++        if (cp >= 0)
++        {
++            int w = zh_draw_char(x + l, y, cp, font_h, fontspec);
++            if (w > 0) { l += w; s += adv; continue; }
++        }
++        s++;
++    }
++    return l;
++}
++
++/* 在 ml_init 任务里预加载（安全上下文，不在 BMP_LOCK 内） */
++INIT_FUNC("zh.init", zh_init);
+diff --git a/src/zh.h b/src/zh.h
+new file mode 100755
+index 0000000..690c328
+--- /dev/null
++++ b/src/zh.h
+@@ -0,0 +1,15 @@
++/* [汉化] ML 中文界面支持：卡上数据加载 / 翻译查表 / 字模绘制 */
++#ifndef ZH_H
++#define ZH_H
++
++#include <stdint.h>
++
++int zh_init(void);                       /* 加载 ML/ZH/ZH.BIN，返回 1 成功 */
++int zh_is_ready(void);
++const char* ml_tr(const char* s);        /* 整串翻译，命中返回中文 */
++int zh_char_width(int font_h, int cp);   /* 中文宽度；非中文 -1 */
++int zh_draw_char(int x, int y, int cp, int font_h, uint32_t fontspec);
++int zh_utf8_decode(const char* s, int* adv);
++int zh_draw_text(int x, int y, const char* s, int font_h, uint32_t fontspec);
++
++#endif

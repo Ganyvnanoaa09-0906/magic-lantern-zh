@@ -1,0 +1,86 @@
+Prefs	设置
+Shoot	拍摄
+Expo	曝光
+Overlay	叠加
+Audio	音频
+Help	帮助
+Modules	模块
+Video	视频
+Scripts	脚本
+Display	显示
+Focus	对焦
+Debug	调试
+LumaFast	亮部快速
+over 99%	超99%
+Percent, AFbox	百分比,AF框
+RAW RGB, Log	RAW RGB,对数
+Portrait	人像
+OFF / LiveView / QuickReview / ON, all modes.	关/实时显示/快速回放/开,所有模式
+This feature only works in LiveView.	此功能仅在实时显示下有效
+This feature only works in movie mode.	此功能仅在视频模式下有效
+This feature requires manual focus.	此功能需要手动对焦
+Module disabled. Press [Q] for more info.	模块已禁用,按[Q]看详情
+Advanced ramping and exposure control for the intervalometer.	间隔拍摄的高级渐变与曝光控制
+Magic Zoom	魔术放大镜
+Cropmarks	裁切标记
+Ghost image	幻影图像
+Spotmeter	点测光表
+False color	伪色
+Histogram	直方图
+Waveform	波形图
+Vectorscope	矢量图
+Level indicator	水平仪
+Global draw	全局叠加
+Zebras	斑马纹
+Focus peaking	峰值对焦
+Show hidden modules	显示隐藏模块
+Modules	模块
+RGB histogram	RGB直方图
+RAW histogram	RAW直方图
+Color space	色彩空间
+Bitrate	码率
+Wind filter	风噪滤波
+Input source	输入源
+Mic power	麦克风电源
+Headphone monitor	耳机监听
+Analog gain	模拟增益
+Digital gain	数字增益
+AGC	自动增益
+Fix aperture	固定光圈
+Lens info	镜头信息
+Shutter count	快门数
+Free memory	空闲内存
+Show tasks	显示任务
+Show CPU usage	显示CPU占用
+Show GUI events	显示GUI事件
+Image buffers	图像缓冲
+Internal temperature	内部温度
+Screenshot after 10 seconds	截图-10秒
+Dump ROM and RAM	导出ROM和RAM
+Dump image buffers	导出图像缓冲
+Spy properties	监视属性
+Debug console	调试控制台
+Module debug	模块调试
+Memory patches	内存补丁
+Camera-specific hacks	相机专用补丁
+(Press any camera button to enter ML settings)	（按任意相机键进入魔灯设置）
+404 Undocumented Feature	404 功能未记录
+After all, we are programmers, not tech writers.	毕竟我们是程序员，不是文档作家。
+Be careful using it for production work.      	正式拍摄请谨慎使用。      
+But... you can simply try it and see what it does.	不过……你可以直接试试看它干什么。
+Could not load help page %s.	无法加载帮助页 %s。
+Enjoy!	玩得开心！
+Help files not found	找不到帮助文件
+Magic Lantern help files could not be found.              	找不到魔灯帮助文件。              
+Make sure all ML files are installed to your card.        	请确认所有魔灯文件都装到卡上。        
+Please report all bugs at www.magiclantern.fm.	请把 bug 报告到 www.magiclantern.fm。
+See http://wiki.magiclantern.fm/install for instructions. 	安装说明见 http://wiki.magiclantern.fm/install 。
+Thanks!	谢谢！
+Then, write a short paragraph to describe it,	然后写一小段话描述它，
+This feature is probably not yet documented.	这个功能大概还没人写文档。
+This is a development snapshot for testing purposes.	这是供测试用的开发版。
+and we will include it in the user guide.	我们就会把它加进用户手册。
+help not found	找不到帮助
+Magic Lantern version: %s	魔灯版本: %s
+Git commit: %s	Git 提交: %s
+Built on %s by %s.	构建于 %s，构建者 %s。

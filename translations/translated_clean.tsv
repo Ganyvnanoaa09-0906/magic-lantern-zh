@@ -1,0 +1,610 @@
+ & Beep	 & 提示音
+ \n \n \n \n \nBoost on WB: increase saturation when you are adjusting WB.	 \n \n \n \n \n白平衡增强：调白平衡时提高饱和度。
+!!! DISABLE THIS OPTION WHEN YOU ARE NOT USING IT !!!  	!!! 不使用时请关闭此选项 !!!  
+(displayed as 'Zoom x1' on Canon' user interface)	（佳能界面中显示为 'Zoom x1'）
+(empty)	（空）
++10 dB	+10 dB
++11 dB	+11 dB
++15 dB	+15 dB
++2 dB	+2 dB
++20 dB	+20 dB
++24 dB	+24 dB
++25 dB	+25 dB
++30 dB	+30 dB
++33 dB	+33 dB
++35 dB	+35 dB
++4 dB	+4 dB
++5 dB	+5 dB
++6 dB	+6 dB
++8 dB	+8 dB
+... like this :)	... 就像这样 :)
+0 dB	0 dB
+0.1s	0.1s
+0.2s	0.2s
+0.3s	0.3s
+0.4s	0.4s
+0.5s	0.5s
+0.6s	0.6s
+0.75s	0.75s
+0.7s	0.7s
+0.8s	0.8s
+0.9s	0.9s
+1 EV	1 EV
+1 EV / 128 frames	1 EV / 128 帧
+1 EV / 16 frames	1 EV / 16 帧
+1 EV / 256 frames	1 EV / 256 帧
+1 EV / 32 frames	1 EV / 32 帧
+1 EV / 512 frames	1 EV / 512 帧
+1 EV / 64 frames	1 EV / 64 帧
+1 EV / 8 frames	1 EV / 8 帧
+100Hz	100Hz
+130Hz	130Hz
+160Hz	160Hz
+16:10 HDMI,t/b	16:10 HDMI,t/b
+16:9  HDMI,t/b	16:9  HDMI,t/b
+1s	1s
+2 EV	2 EV
+200Hz	200Hz
+260Hz	260Hz
+2s	2s
+3 EV	3 EV
+320Hz	320Hz
+3:2 display,t/b	3:2 display,t/b
+3s	3s
+4 EV	4 EV
+400Hz	400Hz
+4:3 display,auto	4:3 display,auto
+4s	4s
+5 EV	5 EV
+5s	5s
+6 EV	6 EV
+80Hz	80Hz
+Active style	当前照片风格
+Adjust sharpness fineness in current picture style.	调整当前照片风格的锐度精细度。
+Adjust sharpness strength in current picture style.	调整当前照片风格的锐度强度。
+Adjust sharpness threshold in current picture style.	调整当前照片风格的锐度阈值。
+Adjusting white balance shift...	正在调整白平衡偏移...
+Adjusting white balance...	正在调整白平衡...
+Advanced options for experts. Use with care.	专家用高级选项，谨慎使用。
+After all, we are programmers, not tech writers.	毕竟我们是程序员，不是写文档的。
+After restart, please copy ML/LOGS/ROM*.BIN to PC, in a safe place.	重启后请把 ML/LOGS/ROM*.BIN 复制到电脑上安全的地方。
+After taking a pic 	拍照后 
+After you take the first picture.	拍完第一张后。
+AGC	AGC
+AGC:%s%d.%03d dB	AGC：%s%d.%03d dB
+Align+Enfuse	对齐+Enfuse
+Allocated memory	已分配内存
+Allowed actions	允许的操作
+ALO is enabled%s	ALO 已启用%s
+Already recording 	正在录制 
+Altering mode  	正在切换模式  
+Ambient light: %d.%d EV	环境光：%d.%d EV
+Analog gain	模拟增益
+Analog mic boost.	模拟麦克风增益。
+Aperture is automatic - cannot adjust manually.	光圈为自动，无法手动调整。
+ARROW_MODE_TOGGLE_KEY,	ARROW_MODE_TOGGLE_KEY,
+        .choices = CHOICES(	        .choices = CHOICES(
+At startup, press&hold MENU/PLAY/	开机时按住 MENU/PLAY/
+Attempting to build patch_mmu.c but cam not listed as having an MMU - this is probably a mistake	正尝试编译 patch_mmu.c，但该机型未标记为有 MMU——多半是搞错了
+Audio	音频
+Audio input: internal / external / both / auto.	音频输入：内置 / 外接 / 两者 / 自动。
+Audio release ON (%2d / %2d)	音频释放开启（%2d / %2d）
+Auto: SET toggles ON/OFF items, pickbox for 3+ choices.	自动：SET 切换开/关项，3 个以上选项用选择框。
+Autodetect	自动检测
+AUTOEXEC.BIN	AUTOEXEC.BIN
+AUTOEXEC.BIN not found!	未找到 AUTOEXEC.BIN！
+Autoload Conf  	自动加载配置  
+Av  -> 	Av  -> 
+AV DEBUG: S %d I %d DT %d	AV 调试：S %d I %d DT %d
+Average exposure: %3d    New exposure: %3d   	平均曝光：%3d    新曝光：%3d   
+Back to 'beginner' mode.	返回“新手”模式。
+Backing up ROM%d...	正在备份 ROM%d...
+Balance fine texture details vs strong high-contrast edges.	在细腻纹理与强对比边缘之间取舍。
+Bash	Bash
+Be careful using it for production work.      	用于正式拍摄时请小心。      
+Beep, start/stop	提示音，开始/停止
+BFNT read failed.	BFNT 读取失败。
+Bit Rate     	码率     
+Bit Rate (CBR) : %d.%dx	码率（CBR）：%d.%dx
+Bit Rate (VBR) : QScale %d	码率（VBR）：QScale %d
+Bitrate Info  : %s	码率信息：%s
+BL MASTER 0x%08X	BL MASTER 0x%08X
+Black %d/%d: mean too different (%d, ref %d	黑电平 %d/%d：均值差异过大（%d，参考 %d
+Black check %d/%d: %d	黑电平检查 %d/%d：%d
+Blink	闪烁
+BMP_LOCK PROP %x!!!	BMP_LOCK PROP %x!!!
+Boost on WB adjust	白平衡调整增强
+Boost on WB: increase saturation when you are adjusting WB.	白平衡增强：调白平衡时提高饱和度。
+Boot flag is already set.	启动标志已设置。
+Boot flag is not set.	启动标志未设置。
+Bootflag settings	启动标志设置
+Bootflags not written, use EosCard	启动标志未写入，请使用 EosCard
+Bottom,under 3:2	底部，3:2 区域下方
+Bottom,under16:9	底部，16:9 下方
+Bracketing stopped.	包围曝光已停止。
+BTN_ZEBRAS_FOR_PLAYBACK_NAME,	BTN_ZEBRAS_FOR_PLAYBACK_NAME,
+        .choices = CHOICES(	        .choices = CHOICES(
+BuffWarnLevel : %d%%	BuffWarnLevel：%d%%
+Built on %s by %s	构建于 %s，作者 %s
+Built on %s by %s.	构建于 %s，作者 %s。
+Bulb timer canceled.	B门计时已取消。
+Bulk fail err: %X count: %X	批量失败 错误：%X 数量：%X
+But... you can simply try it and see what it does.	不过……你大可直接试试看效果。
+C 100/160x	C 100/160x
+Calling init_func %s (%x)	调用 init_func %s (%x)
+Calls DisableBootDisk EvProc	调用 DisableBootDisk EvProc
+Calls EnableBootDisk EvProc	调用 EnableBootDisk EvProc
+Camera was started in %s; restart to load the config for %s.	相机以 %s 模式启动；请重启以加载 %s 的配置。
+Canon bracketing (AEB)	佳能包围曝光 (AEB)
+Canon EOS 5D Mark II	Canon EOS 5D Mark II
+Canon EOS 5D Mark III	Canon EOS 5D Mark III
+Canon EOS 5D Mark IV	Canon EOS 5D Mark IV
+Canon firmware was reporting shutter speed as 0 in M mode while the flash was recharging.	闪光灯充电时，佳能固件在 M 档把快门速度报成 0。
+Canon layer: 0x%08x	佳能图层：0x%08x
+Canon sound disabled	佳能声音已关闭
+Canon tasks (CPU)	佳能任务 (CPU)
+Capability	性能参数
+Center to x5 RAW	居中到 x5 RAW
+CF	CF
+CF test fail, enabling workaround.	CF 测试失败，启用绕过方案。
+Change 29:59 movie recording limit	修改 29:59 视频录制限制
+Change camera bootflag status	更改相机启动标志状态
+Channel < EDMAC_NUM	通道 < EDMAC_NUM
+Check auto power off setting (currently %ds).	请检查自动关机设置（当前 %ds）。
+Choose functions for arrows keys. Toggle w. 	为方向键设置功能。用…切换 
+Choose mode :Notch,EQ,Notch/EQ,Enhance [12],Loudness.	选择模式：Notch、EQ、Notch/EQ、增强 [12]、响度。
+Clear overlays : %s	清除叠加：%s
+Clip warning  : %s	削波警告：%s
+Color space	色彩空间
+Color space for histogram: Luma channel (YUV) / RGB.	直方图色彩空间：亮度通道 (YUV) / RGB。
+CompareImages: Not in PLAY mode	CompareImages：不在回放模式
+Config	配置
+Config Loaded 	配置已加载 
+CONFIG PARSE ERROR	配置解析错误
+Config preset is selected by startup mode (on the mode dial).	配置预设按启动模式（模式转盘）选择。
+CONFIG_COMPOSITOR_XCM enabled, but no XCM type was defined!	已启用 CONFIG_COMPOSITOR_XCM，但未定义 XCM 类型！
+Corner correction        	周边光量校正        
+Could not backup ROM%d.	无法备份 ROM%d。
+Could not disable boot flag.	无法关闭启动标志。
+Could not enable boot flag.	无法开启启动标志。
+Could not find ML files.	未找到 ML 文件。
+Could not load help page %s.	无法加载帮助页 %s。
+Could not make the card bootable.	无法将卡设为可启动。
+Could not read '%s'	无法读取 '%s'
+Could not restore %s :(	无法恢复 %s :(
+Could not restore ExpSim :(	无法恢复曝光模拟 :(
+Couldn't alloc for chunk save	无法为分块保存分配内存
+Current stack: [%x-%x] sp=%x lr=%x	当前堆栈：[%x-%x] sp=%x lr=%x
+CURSOR: move, WHEEL: select item	方向键：移动，滚轮：选择项目
+DC filter	直流滤波
+Debug mode	调试模式
+Default raw buffer OK for %dx%d (%s)	默认 RAW 缓冲区可用：%dx%d (%s)
+Default raw buffer too small (%s	默认 RAW 缓冲区太小 (%s
+Defining both BR_CSTART AND BR_BR_CSTART doesn't make sense	同时定义 BR_CSTART 和 BR_BR_CSTART 没有意义
+Digital Volume and R-L gain	数字音量与左右声道增益
+DirecPrint btn only	仅限直接打印键
+Disable bootflag	关闭启动标志
+Disable sound recording from Canon menu!	请在佳能菜单中关闭录音！
+Disable the screen that lets you move the focus box before zooming	关闭放大前可移动对焦框的界面
+Disabling boot flag...	正在关闭启动标志...
+DISPLAY AND SENSOR OFF...	显示屏与传感器关闭中...
+Display Gain  : 0 EV  	显示增益：0 EV  
+Display Gain : %d EV	显示增益：%d EV
+Display preset: %d	显示预设：%d
+Display the image in grayscale.	以灰度显示图像。
+Displays raw contrast image (grayscale).	显示 RAW 对比度图像（灰度）。
+DL '%s' size err	DL '%s' 大小错误
+Do not press Delete!	不要按 Delete 键！
+Do not use this card on 5D3!	不要在 5D3 上使用这张卡！
+DOF bracket: keep exposure constant, change Av/Tv ratio.	景深包围：曝光不变，改变 Av/Tv 比值。
+DOFp: btn=%d old=%d state=%d hs=%d 	DOFp：btn=%d old=%d state=%d hs=%d 
+Double-check GMT_GUICMD consts	请再核对 GMT_GUICMD 常量
+Dumping VRAMs...	正在转储 VRAM...
+Edgedetect  : %s	边缘检测：%s
+Editing: use WHEEL to select item	编辑中：用滚轮选择项目
+Eko Mode: Must set both parameters!	Eko 模式：两个参数都必须设置！
+Elapsed time: %d ms	耗时：%d ms
+Enable bootflag	开启启动标志
+Enable movie recording on 50D :) 	在 50D 上启用视频录制 :) 
+Enable to override active picture style while recording.	允许录制时覆盖当前照片风格。
+Enfuse	Enfuse
+Enhnc REC	Enhnc REC
+Enhnc RECPLAY	Enhnc RECPLAY
+EQ	EQ
+Err, unexpected ROM size: %d	错误，ROM 大小异常：%d
+ERROR doing mmu_init()	执行 mmu_init() 出错
+ETTR hint	ETTR 提示
+Event param: %8x arg: %8x 	事件参数：%8x 实参：%8x 
+ExecuteScript: not implemented	ExecuteScript：尚未实现
+Expected Digic 4-X inclusive	应为 Digic 4 至 X（含）
+Expecting a Canon 	需要一台佳能 
+Expo	曝光
+Failed to allocate BVRAM mirror	分配 BVRAM 镜像失败
+Failed to create a new layer. Falling back to _rgb_vram_info	创建新图层失败，回退到 _rgb_vram_info
+File '%s' size %d bytes	文件 '%s' 大小 %d 字节
+File List	文件列表
+FIO_CreateFile: error for %s	FIO_CreateFile：%s 出错
+FIO_CreateFileOrAppend: error for %s	FIO_CreateFileOrAppend：%s 出错
+first-order high pass filter for DC cut	用于隔直的一阶高通滤波
+FIXME: no CONFIG_DIGIC_version defined, or unknown CONFIG_DIGIC_version	FIXME：未定义 CONFIG_DIGIC_version，或版本未知
+FIXME: using dummy DEFAULT_RAW_BUFFER_SIZE	FIXME：使用临时默认 DEFAULT_RAW_BUFFER_SIZE
+Focus Graph : %s	对焦图：%s
+Focus is not auto%s	对焦不是自动%s
+Focus is not manual%s	对焦不是手动%s
+Focus not confirmed	对焦未确认
+Focus Peak  : OFF	峰值对焦：关闭
+Focus stack done!	对焦堆栈完成！
+Focus stack not completed	对焦堆栈未完成
+Focus stack: %d of %d	对焦堆栈：%d / %d
+Focus stack: %dx%d	对焦堆栈：%dx%d
+Focus status: 0x%x  	对焦状态：0x%x  
+Focus: soft limit reached	对焦：已达软限位
+Focusing %d steps...	正在对焦 %d 步...
+Font magic incorrect: 0x%08x	字体标识错误：0x%08x
+FONTS directory not found!	未找到 FONTS 目录！
+Force style for REC	录制时强制照片风格
+Format       (ML size: %s%d.%d MB%s)	格式化       (ML 大小：%s%d.%d MB%s)
+Format card, keep ML 	格式化卡，保留 ML 
+Format card, remove ML 	格式化卡，删除 ML 
+Format: fio_malloc error, retrying...	格式化：fio_malloc 出错，重试...
+Format: malloc error :(	格式化：malloc 出错 :(
+FPeak debug : %s	峰值调试：%s
+FPS	FPS
+FPS override: %d.%03d	FPS 覆盖：%d.%03d
+Free & used memory from %s. %d blocks allocated.	%s 的可用与已用内存。已分配 %d 块。
+Free memory: %d bytes.	可用内存：%d 字节。
+Gain applied to both inputs in analog domain.	在模拟域对两路输入施加增益。
+GB	GB
+GPS broken (unknown state 0x%x)	GPS 异常（未知状态 0x%x）
+Grayscale img.	灰度图像。
+GUIMode for ML menu: %d	ML 菜单 GUI 模式：%d
+Handheld MLU does not work with %s.	手持反光板预升不支持 %s。
+Handheld: trick to reduce camera shake. Press shutter once.	手持：减轻机震的小技巧。按一次快门。
+HDR	HDR
+Help	帮助
+Help files not found	未找到帮助文件
+High Pass filter	高通滤波
+High pass filter for wind noise reduction. ML26121A.pdf p77	用于降低风噪的高通滤波。ML26121A.pdf 第 77 页
+Histo/Wavefm	直方图/波形
+Histo/Wavefm: %s/%s	直方图/波形：%s/%s
+Histogram [SET] and Waveform [Q] for evaluating exposure.	用直方图 [SET] 和波形图 [Q] 评估曝光。
+HPF2 Cutoff Hz	HPF2 截止频率 (Hz)
+http://www.magiclantern.fm/forum/index.php?topic=9673.0	http://www.magiclantern.fm/forum/index.php?topic=9673.0
+Hudson, we have a problem!	Hudson，我们有麻烦了！
+I hope I get to rated lifespan (rated lifespan %d).	但愿能撑到标称寿命（标称 %d）。
+Idle/Menus	空闲/菜单
+Idle/Menus+Keys	空闲/菜单+按键
+If modules have .hid files, show them anyway. Requires restart.	模块带 .hid 文件时也照样显示。需重启。
+If you can read this, ML crashed last time. To save from faulty modules, autoload gets disabled.	如果你能看到这行，说明 ML 上次崩溃了。为避免有问题的模块，自动加载已禁用。
+Incorrect firmware version.	固件版本不正确。
+InitQP     	InitQP     
+Interval time too short (%ds)	间隔时间太短（%ds）
+Intervalometer stopped.	间隔拍摄已停止。
+IS	IS
+ISO	ISO
+ISO %d/%d,%d.%dEV	ISO %d/%d，%d.%dEV
+ISO -> 	ISO -> 
+ISO A	ISO A
+ISO B	ISO B
+ISO,Av	ISO,Av
+ISO,Tv	ISO,Tv
+IvaparamStatus: %d, InIq: %d	IvaparamStatus：%d，InIq：%d
+K ICON1	K ICON1
+K ICON2	K ICON2
+LCD Backlight: %d	LCD 背光：%d
+LCD Saturation  : %s	LCD 饱和度：%s
+LCD Sensor Shortcuts are disabled in this mode (see Misc Key Settings).	此模式下 LCD 传感器快捷键已禁用（见“其他按键设置”）。
+LCDsensor Remote: %s	LCD 传感器遥控：%s
+LED, popup, rep. beep	LED、弹出、重复提示音
+Left Digital Gain 	左声道数字增益 
+Lens: %s, %dmm f/%d.%d	镜头：%s，%dmm f/%d.%d
+Lens: manual (without chip).	镜头：手动（无芯片）。
+Lets break Guiness World Records (rated lifespan %d).	来破吉尼斯世界纪录吧（标称寿命 %d）。
+Lifespans are for wimps (rated lifespan %d).	只有胆小鬼才在乎寿命（标称 %d）。
+LOAD ERROR %d:%s   	加载错误 %d:%s   
+Load failed: %s, ret 0x%02X	加载失败：%s，返回 0x%02X
+Load H264.ini     	加载 H264.ini     
+Load ML only if SET is pressed at startup (optional)	仅在开机时按下 SET 才加载 ML（可选）
+Locating ML in AllocMem requires MMU remap	在 AllocMem 中定位 ML 需要 MMU 重映射
+Logging finished.	记录完成。
+Logging started.	记录已开始。
+Loud	响度
+Luma: red/blue. RGB: color is reverse of clipped channel.	亮度：红/蓝。RGB：颜色为削波通道的反色。
+LVTF 0 lv=%d hsc=%d dof=%d sm=%d gs=%d sp=%d mf=%d	LVTF 0 lv=%d hsc=%d dof=%d sm=%d gs=%d sp=%d mf=%d
+Magic Lantern %s (%s)	魔灯 %s (%s)
+Magic Lantern help files could not be found.              	未找到魔灯帮助文件。              
+Magic Lantern install	安装魔灯
+Magic Lantern menu	魔灯菜单
+Magic Lantern restored :)	魔灯已恢复 :)
+Magic Lantern uninstall	卸载魔灯
+MAIN_FIRMWARE flag is DISABLED!	MAIN_FIRMWARE 标志已禁用！
+Make sure all ML files are installed to your card.        	请确认所有 ML 文件都已装到卡上。        
+Making card bootable...	正在将卡设为可启动...
+malloc	malloc
+Malloc Information (%s type)	Malloc 信息（%s 类型）
+Manual lens - cannot adjust aperture.	手动镜头，无法调整光圈。
+Marshall	Marshall
+MARV 0x%08x, bitmap_data 0x%08x	MARV 0x%08x, bitmap_data 0x%08x
+Max patches constant changed, this menu probably needs updating	最大补丁常量已变，此菜单可能需要更新
+May drift a bit - check after restart for accurate values.	可能有些漂移，重启后检查以获得准确值。
+Memcheck overhead: %d.%d%%.	内存检查开销：%d.%d%%。
+Memory needed %d	需要内存 %d
+Memory used from %s. %d blocks allocated.	%s 的已用内存。已分配 %d 块。
+Menu items: %d unnamed.	菜单项：%d 个未命名。
+menu_icons	menu_icons
+Mic Boost	麦克风增益
+Mid-range correction     	中频校正     
+Missing at least one definition from FPS register set	FPS 寄存器组至少缺一个定义
+Missing symbol file: 	缺少符号文件： 
+ML directory not found!	未找到 ML 目录！
+ML on both cards, loading from SD.	两张卡都有 ML，正从 SD 卡加载。
+ML will not dim the display.	ML 不会调暗显示屏。
+ML/DATA/FONTS.DAT not found	未找到 ML/DATA/FONTS.DAT
+ML/DATA/FONTS.DAT retry...	ML/DATA/FONTS.DAT 重试...
+Mode is not Av%s	模式不是 Av%s
+Mode is not Tv%s	模式不是 Tv%s
+Model detection error.	机型识别错误。
+Module builds shouldn't use fio-ml.c directly!  Call the exports of ML!	模块不应直接使用 fio-ml.c！请调用 ML 导出的接口！
+Module dir missing	缺少模块目录
+Module init failed	模块初始化失败
+Module loaded successfully	模块加载成功
+Module not loaded	模块未加载
+Modules	模块
+More info after you load this module.	加载此模块后可查看详情。
+Motion level: %d   	运动等级：%d   
+MOV time limit, high FPS	MOV 时长限制（高帧率）
+MOV/MP4 time limit	MOV/MP4 时长限制
+MS-DOS	MS-DOS
+Need to find equiv for 0xc0f08114	需要为 0xc0f08114 找到对应实现
+New code needed to extract timestamp on this Digic version	此 Digic 版本需新代码来提取时间戳
+No allocator for %s at %s:%d, %s.	%s 无分配器，位置 %s:%d，%s。
+NO LENS NAME	无镜头名称
+Not enough space for %d shots (only for %d).	空间不足，无法拍 %d 张（仅够 %d 张）。
+Not used for RAW zebras.	RAW 斑马纹不使用此项。
+Not working on SD monitors.	在 SD 监视器上不起作用。
+Not writing! Check settings, reboot!	未写入！请检查设置并重启！
+Notch EQ	陷波 EQ
+Notch Filter	陷波滤波
+Now logging... ALL DebugMsg's :)	开始记录……全部 DebugMsg :)
+Now logging... ALL TryPostEvent's :)	开始记录……全部 TryPostEvent :)
+Now you got under 10Hz, but meter is wrong value signed	已降到 10Hz 以下，但测光表数值符号有误
+Number of mechanical shutter actions (incl. sensor cleaning)	机械快门动作次数（含传感器清洁）
+Number of mirror move actions (DSLR, 0 on mirrorless)	反光板动作次数（单反；无反为 0）
+Number of photos made. Incl. silent (electronic) shots	已拍照片数，含静音（电子）快门
+Number of shutter actions. Open submenu to learn more.	快门动作次数。展开子菜单了解详情。
+OFF, will not load	关闭，不加载
+ON (HalfShutter)	开启（半按快门）
+ON, dx=%d, dy=%d	开启，dx=%d, dy=%d
+Only the current preset: %s	仅当前预设：%s
+Our layer: 0x%08x	我们的图层：0x%08x
+Out Volume: %d dB	输出音量：%d dB
+Overlay	叠加
+Overlay error.   	叠加出错。   
+Overlay saved.   	叠加已保存。   
+Override audio setting by ML	由 ML 覆盖音频设置
+Override audio settings	覆盖音频设置
+Palette	调色板
+Palette      	调色板      
+Passing too many parameters to '%s'	传给 '%s' 的参数过多
+Patch %x overwritten (expected %x, current value %x).	补丁 %x 被覆盖（应为 %x，当前值 %x）。
+Patch %x overwritten (expected %x, got %x).	补丁 %x 被覆盖（应为 %x，实为 %x）。
+Patch error at %x (%s)	补丁错误，位于 %x (%s)
+Patch error at %x (jump out of range)	补丁错误，位于 %x（跳转越界）
+Patch error at %x (no slot)	补丁错误，位于 %x（无空位）
+Percentage of overall brightness level.\n8 bit RGB level.\nHTML like color codes.\nNegative value from clipping, in EV (RAW).\nRGB color in Percentage.\n	整体亮度百分比。\n8 位 RGB 级别。\n类 HTML 颜色代码。\n削波负值，单位 EV（RAW）。\nRGB 颜色按百分比。\n
+Perform autofocus with AE lock <*> button	用曝光锁定 <*> 键执行自动对焦
+Pic quality is not fine%s	图像质量不是精细%s
+Pic quality is not RAW%s	图像质量不是 RAW%s
+Picture Style : %s	照片风格：%s
+PING REPLY %d us       	PING 响应 %d us       
+Please check if the preceding pragma is no longer required	请检查前面的 pragma 是否已不再需要
+Please contact ML developers for a fix.	请联系 ML 开发者修复。
+Please copy all ML files!	请复制所有 ML 文件！
+Please copy all ML files.	请复制所有 ML 文件。
+Please enable autofocus	请启用自动对焦
+Please reinstall Canon firmware 	请重新安装佳能固件 
+Please report all bugs at www.magiclantern.fm.	请到 www.magiclantern.fm 报告所有问题。
+Please restart your camera.	请重启相机。
+Please switch to LiveView	请切换到实时显示
+Please switch to Movie mode.	请切换到视频模式。
+Please switch to photo mode	请切换到照片模式
+Please switch to photo mode.	请切换到照片模式。
+Please take a picture or go to LiveView.	请拍一张照片，或进入实时显示。
+Please try installing ML for 70D 	请尝试安装 70D 版 ML 
+PowerShot SX70 HS	PowerShot SX70 HS
+Pre-focusing %d steps...	预对焦 %d 步...
+Prefs	设置
+Press 	按 
+Press DELETE to open ML menu.	按 DELETE 打开魔灯菜单。
+Press SET to choose MyMenu items or hide what you don't use.	按 SET 选择我的菜单项，或隐藏不用的项。
+Press SET to choose your favorite items for MyMenu.         	按 SET 挑选“我的菜单”常用项。         
+Press SET to show/hide items you don't use.                 	按 SET 显示/隐藏不用的项目。                 
+Preview %sexposed by %d.%d EV	预览 %s曝光 %d.%d EV
+Progress: %d/%d 	进度：%d/%d 
+PROP_LEN(%x) = 0	PROP_LEN(%x) = 0
+PROP_LEN(%x) correct:%x called:%x	PROP_LEN(%x) 正确:%x 调用:%x
+Properties (no support):	属性（不支持）：
+QScale	QScale
+Quick Control screen	快速控制画面
+QuickReview default	快速回放默认
+Rack Focus: %d%% 	移焦：%d%% 
+Rack Focus: REC Start	移焦：录制开始
+Rack Focus: REC Stop	移焦：录制停止
+Raw buffer guess: %X-	RAW 缓冲区推测：%X-
+Raw buffer size: %d x %d	RAW 缓冲区大小：%d x %d
+Raw error, falling back to YUV overlays	RAW 出错，回退到 YUV 叠加
+RAW first line|column. Column is / 8 on 5D3 (parallel readout?)	RAW 首行|列。5D3 上列号 /8（并行读出？）
+RAW HistoBar (MAX)	RAW 直方条（最大值）
+RAW last line|column. 5D3: f6e|2fe, first 1|18 => 5936x3950	RAW 末行|列。5D3：f6e|2fe，首 1|18 => 5936x3950
+RAW_LV_EDMAC has been retired.  See RAW_LV_EDMAC_CHANNEL_ADDR	RAW_LV_EDMAC 已废弃，参见 RAW_LV_EDMAC_CHANNEL_ADDR
+RAW_LV_EDMAC_CHANNEL_ADDR shouldn't be defined at this point	此处不应定义 RAW_LV_EDMAC_CHANNEL_ADDR
+Record Digital Volume 	录音数字音量 
+Record Digital Volume. 	录音数字音量。 
+Record Effect Mode	录音效果模式
+Record new audio clip	录制新音频片段
+Recording... %02d:%02d	录制中... %02d:%02d
+Register base  	寄存器基址  
+Require long press	需要长按
+ResLock fail %x %x	ResLock 失败 %x %x
+Restart the camera to try again.	重启相机后重试。
+Restart to load the config for %s mode.	重启以加载 %s 模式的配置。
+Restart your camera (fio_malloc err).	请重启相机（fio_malloc 错误）。
+Restart your camera (malloc error).	请重启相机（malloc 错误）。
+Restarting camera...	正在重启相机...
+Restored WB: %dK GM%d BA%d	已恢复白平衡：%dK GM%d BA%d
+Reversing %d steps...	反向对焦 %d 步...
+RGB tools and MZoom won't work. 	RGB 工具和魔术放大镜将不可用。 
+Rolling shutter: %s%d.%d ms (%d%%) at %dx%d.	果冻效应：%s%d.%d ms (%d%%)，于 %dx%d。
+ROM0.BIN:      NA, ROM1.BIN:FE000000, RAM4.BIN	ROM0.BIN:      NA, ROM1.BIN:FE000000, RAM4.BIN
+ROM0.BIN:E0000000, ROM1.BIN:F0000000, RAM4.BIN	ROM0.BIN:E0000000, ROM1.BIN:F0000000, RAM4.BIN
+ROM0.BIN:F0000000, ROM1.BIN:F8000000, RAM4.BIN	ROM0.BIN:F0000000, ROM1.BIN:F8000000, RAM4.BIN
+RPC 0x%08X unknown	RPC 0x%08X 未知
+Saved WB: %dK GM%d BA%d	已保存白平衡：%dK GM%d BA%d
+Saving debug log...	正在保存调试日志...
+Saving overlay...	正在保存叠加...
+Screenshot after 10 seconds => VRAMx.BMP.	10 秒后截图 => VRAMx.BMP。
+Script finished. 	脚本已结束。 
+Script running...	脚本运行中...
+Scripts	脚本
+Scripts dir missing	缺少脚本目录
+SD	SD
+second-order high pass filter for noise cut	用于降噪的二阶高通滤波
+See http://wiki.magiclantern.fm/install for instructions. 	安装说明见 http://wiki.magiclantern.fm/install。 
+See lv_af_raw, lv_rshd_raw, lv_set_raw, KindOfCraw...	参见 lv_af_raw、lv_rshd_raw、lv_set_raw、KindOfCraw...
+Seems linking failed. Unknown symbols?	似乎链接失败。有未知符号？
+Select which PicStyle to use while recording.	选择录制时使用的照片风格。
+Set 'Movie Exposure -> Manual' from Canon menu	在佳能菜单中设“视频曝光 -> 手动”
+SET / 	SET / 
+SET / main dial	SET / 主拨盘
+Set AF to back btn (*) from Canon menu (CFn / custom ctrl), or use MF.	在佳能菜单（CFn/自定义控制）中把 AF 设为后键 (*)，或使用手动对焦。
+Set AF to back btn (*) from Canon menu (CFn / custom ctrl).	在佳能菜单（CFn/自定义控制）中把 AF 设为后键 (*)。
+Set AF to Half-Shutter from Canon menu (CFn / custom ctrl), or use MF.	在佳能菜单（CFn/自定义控制）中把 AF 设为半按快门，或使用手动对焦。
+Set AF to Half-Shutter from Canon menu (CFn / custom ctrl).	在佳能菜单（CFn/自定义控制）中把 AF 设为半按快门。
+Set the cut off frequency for noise reduction	设置降噪截止频率
+SET: toggle, WHEEL: select item	SET：切换，滚轮：选择项目
+Setting boot flag...	正在设置启动标志...
+Sharpness fineness	锐度精细度
+Sharpness strength	锐度强度
+Sharpness threshold	锐度阈值
+Shoot	拍摄
+shoot_malloc	shoot_malloc
+Show hidden modules	显示隐藏模块
+Show Overlay	显示叠加
+SHUTDOWN REASON %d	关机原因 %d
+Shutter fine-tuning	快门微调
+Shutter Lock	快门锁定
+Shutter Lock  : %s	快门锁定：%s
+Shutter speed: 1/%d -> 1/%d (%s%d units)	快门速度：1/%d -> 1/%d（%s%d 单位）
+Shutter speed: 1/%d.%03d -> 1/%d.%03d (%s%d units)	快门速度：1/%d.%03d -> 1/%d.%03d（%s%d 单位）
+SinglePress -> 100%	单次按下 -> 100%
+SmallHD	SmallHD
+So far, we've only seen MMU on Digic 7 and up.  This file makes that assumption re assembly, you'll need to fix something	目前只在 Digic 7 及以上的机型见过 MMU。本文件据此假设编写，汇编部分需要你修正
+Sound is disabled.	声音已关闭。
+Sound recording is disabled. Enable it from Canon menu.	录音已关闭，请在佳能菜单中启用。
+Sound recording was disabled by FPS override.	录音已被 FPS 覆盖关闭。
+srm_malloc	srm_malloc
+Start recording to find out the vertical resolution.	开始录制以获知垂直分辨率。
+Starting trace...	开始跟踪...
+STDY: take pic if there's little or no motion (cam steady).	稳定：相机几乎不动或完全不动时拍照。
+Stopping trace...	停止跟踪...
+Style for recording	录制用照片风格
+SYM_SMALL_M, FMT_FIXEDPOINT2(meters_x100));	SYM_SMALL_M, FMT_FIXEDPOINT2(meters_x100));
+        else	        else
+            snprintf( dist, sizeof(dist),	            snprintf( dist, sizeof(dist),
+System Memory Information	系统内存信息
+task_mem	task_mem
+Temporarily disabled (auto exposure on zoom).	暂时禁用（变焦时自动曝光）。
+Temporarily disabled (display gain active).	暂时禁用（显示增益启用中）。
+Temporarily disabled.	暂时禁用。
+The 'Balanced' option is not working	“均衡”选项无效
+Then, write a short paragraph to describe it,	然后写段话描述它，
+This feature does not work in LiveView.	此功能在实时显示下无效。
+This feature is probably not yet documented.	此功能可能尚未写入文档。
+This feature only works in LiveView.	此功能仅在实时显示下有效。
+This feature only works in movie mode.	此功能仅在视频模式下有效。
+This feature only works in photo mode.	此功能仅在照片模式下有效。
+This feature requires %s AF disabled.	此功能需要关闭 %s 自动对焦。
+This feature requires %s AF enabled.	此功能需要启用 %s 自动对焦。
+This feature requires a chipped (electronic) lens.	此功能需要带芯片（电子）镜头。
+This feature requires autofocus enabled.	此功能需要启用自动对焦。
+This feature requires ExpSim disabled.	此功能需要关闭曝光模拟。
+This feature requires Manual (M) mode.	此功能需要手动 (M) 模式。
+This feature requires manual focus.	此功能需要手动对焦。
+This feature requires manual ISO.	此功能需要手动 ISO。
+This feature works best in LiveView.	此功能在实时显示下效果最佳。
+This feature works best in Manual (M) mode.	此功能在手动 (M) 模式下效果最佳。
+This feature works best in movie mode.	此功能在视频模式下效果最佳。
+This feature works best in photo mode.	此功能在照片模式下效果最佳。
+This feature works best outside LiveView.	此功能在非实时显示下效果最佳。
+This feature works best with %s AF disabled.	此功能配合关闭 %s 自动对焦效果最佳。
+This feature works best with %s AF enabled.	此功能配合启用 %s 自动对焦效果最佳。
+This feature works best with a chipped (electronic) lens.	此功能配合带芯片（电子）镜头效果最佳。
+This feature works best with autofocus enabled.	此功能配合启用自动对焦效果最佳。
+This feature works best with ExpSim disabled.	此功能配合关闭曝光模拟效果最佳。
+This feature works best with ExpSim enabled.	此功能配合启用曝光模拟效果最佳。
+This feature works best with GlobalDraw enabled.	此功能配合启用全局绘制效果最佳。
+This feature works best with manual focus.	此功能配合手动对焦效果最佳。
+This feature works best with manual ISO.	此功能配合手动 ISO 效果最佳。
+This feature works best with sound recording disabled.	此功能配合关闭录音效果最佳。
+This feature works best with sound recording enabled.	此功能配合启用录音效果最佳。
+This is a development snapshot for testing purposes.	这是用于测试的开发快照。
+This requires CONFIG_FRAME_SHUTTER_OVERRIDE	这需要 CONFIG_FRAME_SHUTTER_OVERRIDE
+time :	时间：
+Timelapse: %dh%02dm, %d shots, %d fps => %02dm%02ds.	延时：%dh%02dm，%d 张，%d fps => %02dm%02ds。
+To return to it, press PLAY.	要返回，请按 PLAY。
+To start ramping, press 	要开始渐变，请按 
+To uninstall Magic Lantern, please wait for %d seconds.  	卸载魔灯，请等待 %d 秒。  
+Too long recording makes empty files on ExFAT, ok on FAT32	录制过长会在 ExFAT 上产生空文件，FAT32 正常
+TOO MANY CROPMARKS (max=%d)	裁切标记过多（上限 %d）
+Too many layers: %d/%d, aborting!	图层过多：%d/%d，中止！
+Too many modules	模块过多
+Too many prop handlers	属性处理器过多
+Too many scripts	脚本过多
+Total Mirror	反光板总数
+Total Shots	拍摄总数
+Total Shutter	快门总数
+Try zooming first	请先尝试放大
+Trying GUI mode %d...	尝试 GUI 模式 %d...
+Tv  -> 	Tv  -> 
+Tweaks	微调
+Unexpected Digic gen, need bootflag addr!	Digic 代数异常，需要启动标志地址！
+Unknown partition :(	未知分区 :(
+Unknown partition: %d	未知分区：%d
+Unpatch error at %x (%s)	取消补丁错误，位于 %x (%s)
+Use M mode and set 'LV display: Movie' from Expo menu	使用 M 档，并在曝光菜单中设“实时显示：视频”
+Val hex32	值 hex32
+Val int16	值 int16
+Val int32	值 int32
+Val int8	值 int8
+Val string	值 string
+Value          	值          
+Volume: %d + (%d,%d) dB	音量：%d + (%d,%d) dB
+Volume: %s + (%d,%d) dB	音量：%s + (%d,%d) dB
+VRAM	VRAM
+WARN: null strings->value	警告：字符串值为空
+WARNING: suite was NULL	警告：suite 为 NULL
+WAV: data size wrong	WAV：数据大小错误
+WAV: not enough memory	WAV：内存不足
+WAV: subchunk not found	WAV：未找到子块
+WB isn't set to auto%s	白平衡未设为自动%s
+We may need these files in case of emergency.	出现紧急情况时可能需要这些文件。
+We use inter-core RPC on MMU cams to reduce the window where the two cores see different memory content	在带 MMU 的机型上使用核间 RPC，以缩短两核看到不同内存内容的时间窗口
+What you can do:	你可以这样做：
+WHEEL: select item, (not editable)	滚轮：选择项目（不可编辑）
+WHEEL: select item, CURSOR: select string	滚轮：选项目，方向键：选字符串
+WHEEL: select, CURSOR: item anchor point, SET: own anchor	滚轮：选择，方向键：项目锚点，SET：自有锚点
+WHEEL: select, CURSOR: own anchor point, SET: item selection	滚轮：选择，方向键：自有锚点，SET：选定项目
+WHEEL: select, CURSOR: select anchor item, SET: item anchor	滚轮：选择，方向键：选锚点项，SET：项目锚点
+When to display ML overlay graphics (zebra, histogram...)	何时显示 ML 叠加图形（斑马纹、直方图……）
+Will dump VRAMs in %d s...	%d 秒后转储 VRAM...
+Will use RAW RGB zebras %safter taking a pic.	拍照后%s使用 RAW RGB 斑马纹。
+Would be nice to have at least %s free here.	这里最好至少留 %s 空闲。
+Writing bootflags...	正在写入启动标志...
+You may get around %d.	大约可拍 %d 张。
+You may now remove your battery.	现在可以取出电池了。
+You must explicitly opt in to AM pool usage	你必须显式启用 AM 池
+You need to run EOSCard or MacBoot.	你需要运行 EOSCard 或 MacBoot。
+Your camera doesn't look like a 	你的相机不像是 
+Your lens does not report focus distance.	你的镜头不上报对焦距离。
+Zoom x1	放大 x1
+°C	°C
