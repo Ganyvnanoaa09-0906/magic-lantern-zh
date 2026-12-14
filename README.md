@@ -21,8 +21,15 @@
 > 只想直接用：[下载 v0.1.0-dev 发布包](https://github.com/Ganyvnanoaa09-0906/magic-lantern-zh/releases/download/v0.1.0-dev/ml-zh-70D-112-v0.1.0-dev.zip)
 > 解压到卡根即可，详见 [装卡说明](docs/INSTALL.md)。
 
-> 实机照片放在 [`docs/screenshots/`](docs/screenshots)（手机拍的屏幕，凑合看）。
-> 想要干净的截图可以用 ML 自带的"截图"功能（调试菜单 → 截图-10秒 → 卡上生成 PPM）。
+> 实机截图见下方（由 ML 自带截图功能直出，720×480 原始分辨率）：
+>
+> ```bash
+> # 自己也能截：调试菜单 → 截图-10秒 → 卡上生成 VRAMx.BMP（BMP 24bit，可直接转 PNG）
+> ```
+
+| 调试菜单 | 拍摄菜单 |
+|---|---|
+| ![调试菜单](docs/screenshots/01-debug-menu.png) | ![拍摄菜单](docs/screenshots/02-shoot-menu.png) |
 
 ## 特性
 
