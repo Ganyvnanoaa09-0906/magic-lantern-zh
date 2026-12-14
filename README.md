@@ -6,14 +6,23 @@
 
 **给 Canon 相机的 Magic Lantern（魔灯）固件做简体中文界面的补丁与工具。**
 
+## ⚠️ 机型限定
+
+> **只支持 Canon EOS 70D，固件版本 1.1.2（ML 构建名 `70D.112`）。**
+>
+> - 其他机型（70D 以外）**不要刷本发布包**：`autoexec.bin` 是按 70D 的内存布局、字体行高、
+>   加载窗口单独编译的，刷到别的机器上轻则无效、重则黑屏
+> - 70D 其他固件版本也不要用：ML 对固件版本极其敏感
+> - 源码/补丁本身是通用的，移植到别的机型需要：重新编译该平台 + 重新生成数据文件
+>   （字高映射见 `src/zh.c` 的 `zh_pick_tier()`）
+>
+> 已实测：EOS 70D + 固件 1.1.2，菜单/模块说明/帮助文案中文显示正常，拍照录像功能正常。
+
 > 只想直接用：[下载 v0.1.0-dev 发布包](https://github.com/Ganyvnanoaa09-0906/magic-lantern-zh/releases/download/v0.1.0-dev/ml-zh-70D-112-v0.1.0-dev.zip)
 > 解压到卡根即可，详见 [装卡说明](docs/INSTALL.md)。
 
-![调试菜单](docs/screenshots/01-debug-menu.jpg)
-
-| 模块列表（说明已中文化） | 叠加菜单 |
-|---|---|
-| ![模块列表](docs/screenshots/03-modules.jpg) | ![叠加菜单](docs/screenshots/04-overlay.jpg) |
+> 实机照片放在 [`docs/screenshots/`](docs/screenshots)（手机拍的屏幕，凑合看）。
+> 想要干净的截图可以用 ML 自带的"截图"功能（调试菜单 → 截图-10秒 → 卡上生成 PPM）。
 
 ## 特性
 
