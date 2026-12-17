@@ -4,7 +4,7 @@
  * 关键设计（之前崩溃的教训）：
  *   - **绝不在绘制路径里做文件 IO**：ML 的 bmp_printf 常在 BMP_LOCK 里调用，
  *     在里面读卡会死锁 → 屏幕变黑、只能拔电池。
- *     所以用 INIT_FUNC 在 ml_init 任务里预加载；加载失败就保持英文。
+ *     所以用后台任务（TASK_CREATE）预加载；加载失败就保持英文。
  *   - 数据文件做严格校验（magic/大小/偏移范围），任何异常都回退英文，绝不越界。
  *
  * 数据文件：ML/ZH/ZH.BIN（由 make_zh_bin.py 生成）
@@ -57,10 +57,11 @@ int zh_init(void)
         "ML/ZH/ZH.BIN", "ML/zh/zh.bin", "ML/Zh/Zh.bin", "ML/zh/ZH.BIN", "ML/ZH/zh.bin"
     };
     FILE* f = 0;
+    const char* fname = 0;
     for (unsigned i = 0; i < sizeof(names)/sizeof(names[0]); i++)
     {
         f = FIO_OpenFile(names[i], O_RDONLY | O_SYNC);
-        if (f) { printf("[zh] 打开 %s\n", names[i]); break; }
+        if (f) { fname = names[i]; printf("[zh] 打开 %s\n", names[i]); break; }
     }
     if (!f)
     {
@@ -81,22 +82,49 @@ int zh_init(void)
     uint8_t* buf = (uint8_t*)malloc(total);
     if (!buf) { FIO_CloseFile(f); printf("[zh] 内存不足\n"); return 0; }
 
-    /* ML 的 FIO_ReadFile 单次最多 8192 字节（fio-ml.c 有断言），必须分块读 */
-    memcpy(buf, hdr, sizeof(hdr));
-    uint32_t left = total - sizeof(hdr);
-    uint8_t* dst = buf + sizeof(hdr);
-    int read_ok = 1;
-    while (left > 0)
+    /*
+     * 启动速度优化：
+     *   FIO_ReadFile 对普通（可缓存）内存有 8192 字节上限（fio-ml.c 的断言），
+     *   但传入 fio_malloc 的 DMA 缓冲时会直接走 _FIO_ReadFile，没有这个上限。
+     *   所以先用 DMA 缓冲一次读完整个文件（368 KB 只要 1 次读），再 memcpy 到
+     *   普通内存（绘制路径会频繁随机读，放普通内存更快）。
+     *   DMA 分配或大读失败时，回退到原来的 8 KB 分块读。
+     */
+    int read_ok = 0;
+    uint8_t* dma = (uint8_t*)fio_malloc(total);
+    if (dma)
     {
-        uint32_t chunk = left > 8192 ? 8192 : left;
-        int got = FIO_ReadFile(f, dst, chunk);
-        if (got != (int)chunk)
+        FIO_SeekSkipFile(f, 0, SEEK_SET);
+        int got = FIO_ReadFile(f, dma, total);
+        if (got == (int)total)
         {
-            read_ok = 0;
-            break;
+            memcpy(buf, dma, total);
+            read_ok = 1;
         }
-        dst += chunk;
-        left -= chunk;
+        fio_free(dma);
+    }
+
+    if (!read_ok)
+    {
+        /* 回退：8 KB 分块读。重新打开文件，从头读起（含 64 字节头） */
+        FIO_CloseFile(f);
+        f = FIO_OpenFile(fname, O_RDONLY | O_SYNC);
+        if (f)
+        {
+            read_ok = 1;
+            uint32_t done = 0;
+            while (done < total)
+            {
+                uint32_t chunk = (total - done) > 8192 ? 8192 : (total - done);
+                int got = FIO_ReadFile(f, buf + done, chunk);
+                if (got != (int)chunk)
+                {
+                    read_ok = 0;
+                    break;
+                }
+                done += chunk;
+            }
+        }
     }
     FIO_CloseFile(f);
     if (!read_ok)
@@ -303,5 +331,16 @@ int zh_draw_text(int x, int y, const char* s, int font_h, uint32_t fontspec)
     return l;
 }
 
-/* 在 ml_init 任务里预加载（安全上下文，不在 BMP_LOCK 内） */
-INIT_FUNC("zh.init", zh_init);
+/** 后台加载任务（不在 BMP_LOCK 内，可以安全读卡） */
+static void zh_load_task(void *arg)
+{
+    (void)arg;
+    zh_init();
+}
+
+/*
+ * 启动速度优化：以前用 INIT_FUNC 在 ml_init 里同步读 368 KB（45 次 8KB 读卡），
+ * 开机时要等它读完。改成 TASK_CREATE 后台任务：ml_init 不等待，
+ * 加载完成前 ml_tr 自动回退英文（zh_ready==0），完成后中文生效。
+ */
+TASK_CREATE("zh_load", zh_load_task, 0, 0x1c, 0x2000);

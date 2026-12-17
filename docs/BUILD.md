@@ -76,7 +76,7 @@ ls -l build/autoexec.bin
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| 开机黑屏、只能拔电池 | 绘制路径里做了文件 IO（死锁） | 确认 `zh_init` 由 `INIT_FUNC` 触发，不在 `ml_translate` 里读卡 |
+| 开机黑屏、只能拔电池 | 绘制路径里做了文件 IO（死锁） | 确认 zh 加载只在后台任务 `zh_load`（`TASK_CREATE`）里读卡，不在 `ml_translate` 里读卡 |
 | 相机能用但菜单全英文 | `zh.bin` 校验失败自动回退 | 检查 `ML/ZH/ZH.BIN` 是否存在、体积是否正确 |
 | 中文显示成"重叠乱码" | 走了未处理的绘制分支 | 确认 `rbf_font.c` 的 justified/clipped 分支都改过 |
 | 信息页全是英文 | 模块 `.mo` 里的 README 字符串没翻译 | 翻译 `modules/*/README.rst` 后重编模块 |
